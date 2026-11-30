@@ -1,5 +1,12 @@
 # bari0xit Portfolio — Changelog & Architecture Report
 
+## v2.1 (30/11/2026) — Oxist Flagship Spotlight Update
+- **Thăng hạng Oxist (`BaoFish 1.4 · Chess AI Studio`) làm Dự Án Tâm Điểm (Flagship Hero):** Bổ sung logo Oxist, mô phỏng bàn cờ chiến thuật SVG (Eval bar, mũi tên `!! Bg5`, Premove PWSP v3, Vòng Khóa Vua), nút truy cập thẳng GitHub `baobao247/oxist` và tải bản phát hành Portable Windows x64.
+- **Chuyển Fwrt (Flowchart Studio) lên vị trí Card #1 (`⭐ Featured`):** Duy trì toàn bộ tính năng và liên kết trực tiếp, nâng tổng số dự án công khai lên **9 dự án** (`11` sản phẩm hoàn thiện cùng 2 trang kỷ niệm cá nhân).
+- **Chuẩn hóa Dark Mode (`color-scheme` & live `prefers-color-scheme` sync):** Thêm `<meta name="color-scheme" content="light dark">`, `color-scheme` trên `:root` / `[data-theme="dark"]` và lắng nghe sự kiện đổi giao diện hệ thống trong `js/app.js`.
+
+---
+
 ## 1. Deep Audit & Bugs Fixed
 - **Điều hướng Offline mượt mà (Smart Local Links)**: Tự động phát hiện môi trường chạy nội bộ (`file:///`, `localhost`, `127.0.0.1`) để chuyển đổi toàn bộ 9 liên kết dự án sang file cục bộ tương ứng (`../<project>/index.html`) thay vì mở ra ngoài GitHub Pages khi người dùng chạy offline.
 - **Ảnh đại diện ngoại tuyến dự phòng**: Tích hợp trực tiếp file `1000183171.png` trong thư mục nội bộ kèm fallback onerror sang URL lưu trữ đám mây.

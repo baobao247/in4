@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>bari0xit · Vibe Coder & Portfolio Hub</title>
+    <meta name="color-scheme" content="light dark">
+    <title>bari0xit · Software Engineer &amp; Portfolio Hub</title>
     
     <!-- SEO & Social Meta Tags -->
-    <meta name="description" content="Portfolio các công cụ & tiện ích web hiện đại, hiệu năng cao, thuần Client-side được thiết kế & phát triển bởi bari0xit (Dương Gia Bảo).">
+    <meta name="description" content="Portfolio các dự án AI, Desktop Studio (Oxist · BaoFish 1.4) & tiện ích web hiệu năng cao, Local-First được thiết kế & phát triển bởi bari0xit (Dương Gia Bảo).">
     <meta property="og:title" content="bari0xit · Software Engineer & Creative Developer">
-    <meta property="og:description" content="Hệ sinh thái tiện ích web client-side độc lập, tối ưu trải nghiệm và bảo mật dữ liệu.">
+    <meta property="og:description" content="Hệ sinh thái công cụ AI, Desktop Studio (Oxist · BaoFish 1.4) và tiện ích web client-side độc lập, tối ưu hiệu năng.">
     <meta property="og:image" content="1000183171.png">
     <meta property="og:type" content="website">
     <link rel="icon" href="1000183171.png" type="image/png">
@@ -86,8 +87,8 @@
             <div class="view-switch-tabs" role="tablist">
                 <button class="view-tab-btn active" id="viewTabProjects" data-view="project" role="tab" aria-selected="true">
                     <i class="fas fa-layer-group"></i>
-                    <span>Dự Án & Tiện Ích</span>
-                    <span class="tab-badge" id="badgeProjectCount">8</span>
+                    <span>Dự Án &amp; Tiện Ích</span>
+                    <span class="tab-badge" id="badgeProjectCount">9</span>
                 </button>
                 <button class="view-tab-btn" id="viewTabIndividual" data-view="individual" role="tab" aria-selected="false">
                     <i class="fas fa-heart"></i>
@@ -102,58 +103,130 @@
              ============================================================ -->
         <section id="sectionProjects" class="view-section active">
 
-            <!-- FLAGSHIP PROJECT — Fwrt -->
-            <div class="featured-wrap reveal">
-                <div class="featured-card">
+            <!-- FLAGSHIP PROJECT — Oxist (BaoFish 1.4 Chess AI Studio) -->
+            <div class="featured-wrap reveal" id="flagshipOxist">
+                <div class="featured-card featured-card-oxist">
                     <div class="featured-card-inner">
-                        <span class="featured-ribbon"><i class="fas fa-crown"></i> FLAGSHIP</span>
+                        <span class="featured-ribbon featured-ribbon-oxist"><i class="fas fa-crown"></i> FLAGSHIP · TÂM ĐIỂM</span>
 
                         <div class="featured-info">
-                            <div class="featured-icon"><i class="fas fa-diagram-project"></i></div>
-                            <div style="display:flex; align-items:baseline; gap:0.8rem; flex-wrap:wrap;">
-                                <h3>Fwrt</h3>
-                                <span class="featured-sub">Flowchart Studio</span>
+                            <div class="featured-brand-row">
+                                <div class="featured-icon featured-icon-oxist">
+                                    <img src="assets/oxist_logo_128.png" alt="Oxist Logo" width="44" height="44" loading="eager">
+                                </div>
+                                <div>
+                                    <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                                        <h3>Oxist</h3>
+                                        <span class="featured-version-pill">v30112026</span>
+                                    </div>
+                                    <span class="featured-sub featured-sub-oxist">BaoFish 1.4 · Chess AI &amp; Tactical Studio</span>
+                                </div>
                             </div>
                             <p class="featured-desc">
-                                Công cụ thiết kế sơ đồ & flowchart trực quan trên trình duyệt được đầu tư nhiều tâm huyết nhất.
-                                Không phụ thuộc framework cồng kềnh, Fwrt mang đến trải nghiệm kéo thả tự nhiên, chuẩn xác và tiện lợi tức thì.
+                                Dự án tâm điểm hiện tại: hệ thống phân tích &amp; tự động hóa cờ vua thời gian thực cho <strong>Chess.com</strong> và <strong>Lichess</strong>, chạy trên nhân C++ tùy biến <strong>BaoFish 1.4</strong> (fork Stockfish 19, biên dịch Universal 8-ISA + PGO) kết hợp Premove PWSP v3, tự học giải đố D22 và cảm biến Chrome MV3 siêu nhẹ.
                             </p>
                             <ul class="featured-highlights">
-                                <li><i class="fas fa-check-circle"></i> Đường nối (connector) thông minh, tự né node và định tuyến mượt mà</li>
-                                <li><i class="fas fa-check-circle"></i> Thước căn gióng thông minh (smart alignment guides) chuẩn Figma</li>
-                                <li><i class="fas fa-check-circle"></i> Lịch sử Undo / Redo vô hạn, lưu trữ dự án cục bộ và xuất ảnh PNG sắc nét</li>
+                                <li><i class="fas fa-check-circle"></i><span>Nhân C++ <strong>BaoFish 1.4</strong> (<code>PuzzleMode</code> · <code>KillerMate v2</code> · <code>AttackBias</code>) — 100% khách quan khi giải đố &amp; chiếu hết siêu tốc khi thực chiến</span></li>
+                                <li><i class="fas fa-check-circle"></i><span>Thuật toán Premove <strong>PWSP v3</strong> khóa Top-2 nhánh sâu trong <strong>~298ms</strong>, 177 GM/Puzzle Seeds &amp; Tự học D22 xuyên ván</span></li>
+                                <li><i class="fas fa-check-circle"></i><span>Studio 4 tab tối giản (PySide6 · 4 Theme) + Cảm biến <strong>Chrome MV3 (138KB)</strong> với SVG Vòng Khóa Vua &amp; Radar Bẫy</span></li>
                             </ul>
-                            <a href="https://baobao247.github.io/fwrt/" target="_blank" rel="noopener" class="btn-featured">
-                                <span>Khám phá Fwrt ngay</span>
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
+                            <div class="featured-actions">
+                                <a href="https://github.com/baobao247/oxist" target="_blank" rel="noopener" class="btn-featured btn-featured-oxist">
+                                    <i class="fab fa-github"></i>
+                                    <span>Khám phá Oxist trên GitHub</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                                <a href="https://github.com/baobao247/oxist/releases/latest" target="_blank" rel="noopener" class="btn-featured-secondary">
+                                    <i class="fas fa-download"></i>
+                                    <span>Tải bản Windows x64</span>
+                                </a>
+                            </div>
                         </div>
 
-                        <!-- Flowchart Graphic Mockup -->
+                        <!-- Oxist Tactical Chess Studio Visual -->
                         <div class="featured-visual" aria-hidden="true">
-                            <div class="featured-visual-mock">
-                                <div class="mock-bar">
-                                    <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+                            <div class="featured-visual-mock oxist-visual-mock">
+                                <div class="oxist-mock-header">
+                                    <div class="mock-bar" style="margin-bottom:0;">
+                                        <span class="mock-dot" style="background:#ef4444;"></span>
+                                        <span class="mock-dot" style="background:#f59e0b;"></span>
+                                        <span class="mock-dot" style="background:#10b981;"></span>
+                                    </div>
+                                    <span class="oxist-mock-title">BaoFish 1.4 · Universal PGO</span>
+                                    <span class="oxist-mock-badge">!! Bg5 · +4.47</span>
                                 </div>
-                                <svg class="featured-visual-svg" viewBox="0 0 260 170" xmlns="http://www.w3.org/2000/svg">
+                                <svg class="featured-visual-svg" viewBox="0 0 280 186" xmlns="http://www.w3.org/2000/svg">
                                     <defs>
-                                        <linearGradient id="flowLine" x1="0" y1="0" x2="1" y2="1">
-                                            <stop offset="0%" stop-color="#7c3aed"/>
-                                            <stop offset="100%" stop-color="#06b6d4"/>
+                                        <linearGradient id="oxEvalGrad" x1="0" y1="1" x2="0" y2="0">
+                                            <stop offset="0%" stop-color="#059669"/>
+                                            <stop offset="100%" stop-color="#34d399"/>
                                         </linearGradient>
+                                        <linearGradient id="oxArrowBest" x1="0" y1="1" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#10b981"/>
+                                            <stop offset="100%" stop-color="#38bdf8"/>
+                                        </linearGradient>
+                                        <marker id="oxHeadBest" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+                                            <path d="M0,0 L6,3 L0,6 Z" fill="#38bdf8"/>
+                                        </marker>
+                                        <marker id="oxHeadPre" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+                                            <path d="M0,0 L6,3 L0,6 Z" fill="#a78bfa"/>
+                                        </marker>
                                     </defs>
-                                    <rect x="14" y="16" width="72" height="34" rx="8" fill="rgba(124, 58, 237, 0.15)" stroke="#7c3aed" stroke-width="1.8"/>
-                                    <rect x="174" y="16" width="72" height="34" rx="8" fill="rgba(6, 182, 212, 0.15)" stroke="#06b6d4" stroke-width="1.8"/>
-                                    <rect x="94" y="70" width="72" height="34" rx="8" fill="rgba(0, 119, 182, 0.15)" stroke="#0077be" stroke-width="1.8"/>
-                                    <rect x="14" y="122" width="72" height="34" rx="8" fill="rgba(124, 58, 237, 0.15)" stroke="#7c3aed" stroke-width="1.8"/>
-                                    <rect x="174" y="122" width="72" height="34" rx="8" fill="rgba(6, 182, 212, 0.15)" stroke="#06b6d4" stroke-width="1.8"/>
-                                    <path d="M86 33 H130 V70" fill="none" stroke="url(#flowLine)" stroke-width="2.2" stroke-linecap="round"/>
-                                    <path d="M174 33 H130" fill="none" stroke="url(#flowLine)" stroke-width="2.2" stroke-linecap="round"/>
-                                    <path d="M130 104 V139 H86" fill="none" stroke="url(#flowLine)" stroke-width="2.2" stroke-linecap="round"/>
-                                    <path d="M130 104 V139 H174" fill="none" stroke="url(#flowLine)" stroke-width="2.2" stroke-linecap="round"/>
-                                    <circle cx="130" cy="70" r="3.5" fill="#06b6d4"/>
-                                    <circle cx="130" cy="104" r="3.5" fill="#7c3aed"/>
+                                    <!-- Eval Bar -->
+                                    <rect x="8" y="8" width="14" height="170" rx="5" fill="#1e293b" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+                                    <rect x="9" y="34" width="12" height="143" rx="4" fill="url(#oxEvalGrad)"/>
+                                    <text x="15" y="26" text-anchor="middle" font-size="7" font-weight="800" fill="#34d399" font-family="Inter,sans-serif">+4.5</text>
+
+                                    <!-- 6x5 Stylized Chess Tactical Board -->
+                                    <g transform="translate(32, 8)">
+                                        <rect x="0" y="0" width="240" height="170" rx="10" fill="#0f172a" stroke="rgba(52,211,153,0.28)" stroke-width="1.2"/>
+                                        <!-- Light/Dark Tiles (6 cols x 5 rows, 40x34 each) -->
+                                        <rect x="0" y="0" width="40" height="34" rx="2" fill="#1e293b"/>
+                                        <rect x="80" y="0" width="40" height="34" fill="#1e293b"/>
+                                        <rect x="160" y="0" width="40" height="34" fill="#1e293b"/>
+                                        <rect x="40" y="34" width="40" height="34" fill="#1e293b"/>
+                                        <rect x="120" y="34" width="40" height="34" fill="#1e293b"/>
+                                        <rect x="200" y="34" width="40" height="34" fill="#1e293b"/>
+                                        <rect x="0" y="68" width="40" height="34" fill="#1e293b"/>
+                                        <rect x="80" y="68" width="40" height="34" fill="#1e293b"/>
+                                        <rect x="160" y="68" width="40" height="34" fill="#1e293b"/>
+                                        <rect x="40" y="102" width="40" height="34" fill="#1e293b"/>
+                                        <rect x="120" y="102" width="40" height="34" fill="#1e293b"/>
+                                        <rect x="200" y="102" width="40" height="34" fill="#1e293b"/>
+                                        <rect x="0" y="136" width="40" height="34" fill="#1e293b"/>
+                                        <rect x="80" y="136" width="40" height="34" fill="#1e293b"/>
+                                        <rect x="160" y="136" width="40" height="34" fill="#1e293b"/>
+
+                                        <!-- Highlighted Origin & Target Squares -->
+                                        <rect x="80" y="102" width="40" height="34" fill="rgba(16,185,129,0.22)"/>
+                                        <rect x="160" y="34" width="40" height="34" fill="rgba(56,189,248,0.22)"/>
+
+                                        <!-- Crimson King-Danger Reticle on g6 -->
+                                        <circle cx="180" cy="17" r="14" fill="rgba(239,68,68,0.16)" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="4 3"/>
+                                        <text x="180" y="23" text-anchor="middle" font-size="18" fill="#fda4af" font-family="serif">♚</text>
+
+                                        <!-- Tactical Pieces -->
+                                        <text x="100" y="126" text-anchor="middle" font-size="19" fill="#e2e8f0" font-family="serif">♗</text>
+                                        <text x="60" y="160" text-anchor="middle" font-size="19" fill="#e2e8f0" font-family="serif">♕</text>
+                                        <text x="140" y="160" text-anchor="middle" font-size="19" fill="#cbd5e1" font-family="serif">♘</text>
+                                        <text x="100" y="24" text-anchor="middle" font-size="18" fill="#94a3b8" font-family="serif">♛</text>
+                                        <text x="220" y="57" text-anchor="middle" font-size="17" fill="#94a3b8" font-family="serif">♜</text>
+
+                                        <!-- Emerald Best Move Arrow (!! Bg5) -->
+                                        <line x1="108" y1="112" x2="171" y2="57" stroke="url(#oxArrowBest)" stroke-width="4.5" stroke-linecap="round" marker-end="url(#oxHeadBest)"/>
+                                        <!-- Violet Dashed PWSP v3 Premove Arrow -->
+                                        <path d="M68,144 Q112,92 168,58" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round" marker-end="url(#oxHeadPre)"/>
+
+                                        <!-- Brilliant !! Tag Badge -->
+                                        <rect x="184" y="36" width="24" height="14" rx="7" fill="#06b6d4"/>
+                                        <text x="196" y="46" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a" font-family="Inter,sans-serif">!!</text>
+                                    </g>
                                 </svg>
+                                <div class="oxist-mock-metrics">
+                                    <span><i class="fas fa-bolt"></i> PWSP v3 · 298ms</span>
+                                    <span><i class="fas fa-puzzle-piece"></i> D22 Puzzle</span>
+                                    <span><i class="fas fa-brain"></i> 177 Seeds</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -164,9 +237,9 @@
             <div class="filter-container reveal">
                 <div class="filter-tabs" id="filterTabs">
                     <button class="filter-btn active" data-category="all"><i class="fas fa-border-all"></i> Tất cả</button>
-                    <button class="filter-btn" data-category="tools"><i class="fas fa-wrench"></i> Tiện ích & Công cụ</button>
-                    <button class="filter-btn" data-category="study"><i class="fas fa-graduation-cap"></i> Học tập & Điểm số</button>
-                    <button class="filter-btn" data-category="games"><i class="fas fa-gamepad"></i> Game & Giải trí</button>
+                    <button class="filter-btn" data-category="tools"><i class="fas fa-wrench"></i> Tiện ích &amp; Công cụ</button>
+                    <button class="filter-btn" data-category="study"><i class="fas fa-graduation-cap"></i> Học tập &amp; Điểm số</button>
+                    <button class="filter-btn" data-category="games"><i class="fas fa-gamepad"></i> Game &amp; Giải trí</button>
                 </div>
                 <div class="search-box">
                     <i class="fas fa-search"></i>
@@ -175,8 +248,26 @@
                 </div>
             </div>
 
-            <!-- Projects Grid (7 Items) -->
+            <!-- Projects Grid (8 Items) -->
             <div class="project-grid" id="projectGrid">
+
+                <!-- 1. Fwrt (Flowchart Studio — Featured Web App) -->
+                <a href="https://baobao247.github.io/fwrt/" target="_blank" rel="noopener" class="project-card reveal" data-category="tools" style="--card-color: #7c3aed;">
+                    <span class="card-star-pill"><i class="fas fa-star"></i> Featured</span>
+                    <span class="live-dot" title="Đang hoạt động"></span>
+                    <div class="card-icon"><i class="fas fa-diagram-project"></i></div>
+                    <h3>Fwrt — Flowchart Studio</h3>
+                    <p class="project-desc">
+                        Công cụ thiết kế sơ đồ &amp; flowchart trực quan trên trình duyệt thuần JS: đường nối tự né node mượt mà, thước căn gióng chuẩn Figma, Undo/Redo vô hạn và xuất PNG sắc nét.
+                    </p>
+                    <div class="tool-tags">
+                        <span>#flowchart</span>
+                        <span>#diagram</span>
+                        <span>#smart-guides</span>
+                        <span>#client-side</span>
+                    </div>
+                    <div class="btn-project"><span>Khám phá Fwrt</span><i class="fas fa-arrow-right"></i></div>
+                </a>
 
                 <!-- 1. PicDF -->
                 <a href="https://baobao247.github.io/picdf/" target="_blank" rel="noopener" class="project-card reveal" data-category="tools" style="--card-color: #e11d48;">
@@ -467,16 +558,16 @@
 
             <div class="ai-grid">
                 <div class="ai-grid-item">
-                    <div class="number">10</div>
+                    <div class="number">11</div>
                     <div class="label">Sản phẩm hoàn thiện</div>
                 </div>
                 <div class="ai-grid-item">
                     <div class="number">100%</div>
-                    <div class="label">Client-side & Riêng tư</div>
+                    <div class="label">Local-First &amp; Riêng tư</div>
                 </div>
                 <div class="ai-grid-item">
-                    <div class="number">0s</div>
-                    <div class="label">Cài đặt (Mở là chạy)</div>
+                    <div class="number">C++ / JS</div>
+                    <div class="label">Hiệu năng gốc siêu tốc</div>
                 </div>
             </div>
         </section>
@@ -487,20 +578,22 @@
             <span>Nền tảng &amp; Công nghệ cốt lõi</span>
         </h2>
         <div class="method-set reveal">
+            <span class="vibe-skill"><i class="fas fa-chess-knight"></i> C++20 · AVX-VNNI / NNUE</span>
+            <span class="vibe-skill"><i class="fab fa-python"></i> Python &amp; PySide6 Studio</span>
             <span class="vibe-skill"><i class="fas fa-bolt"></i> Modern Vanilla JS (ES6+)</span>
-            <span class="vibe-skill"><i class="fas fa-palette"></i> Design Tokens &amp; Glassmorphism</span>
+            <span class="vibe-skill"><i class="fas fa-puzzle-piece"></i> Chrome Extension MV3</span>
+            <span><i class="fas fa-palette"></i> Design Tokens &amp; Glassmorphism</span>
             <span><i class="fab fa-html5"></i> Semantic HTML5 &amp; a11y</span>
             <span><i class="fas fa-wave-square"></i> Web Audio API</span>
             <span><i class="fas fa-draw-polygon"></i> Canvas 2D &amp; SVG</span>
-            <span><i class="fas fa-brain"></i> SRS Algorithms</span>
-            <span><i class="fas fa-file-pdf"></i> Client-side PDF Processing</span>
-            <span><i class="fab fa-github"></i> GitHub Pages</span>
+            <span><i class="fas fa-brain"></i> SRS &amp; Game AI Algorithms</span>
+            <span><i class="fab fa-github"></i> GitHub Pages &amp; Releases</span>
         </div>
 
         <!-- Footer -->
         <footer class="reveal">
             <span><i class="fas fa-code"></i> Thiết kế &amp; Phát triển bởi <strong>bari0xit</strong> (Dương Gia Bảo)</span>
-            <span><i class="fas fa-shield-halved"></i> 100% Client-side Web Utilities</span>
+            <span><i class="fas fa-shield-halved"></i> Local-First AI &amp; Web Utilities</span>
             <span><i class="fas fa-heart heart"></i> 2026</span>
         </footer>
 

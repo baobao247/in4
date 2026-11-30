@@ -1,15 +1,27 @@
 (function() {
     'use strict';
 
-    // 1. Dark/Light Mode Management with LocalStorage
+    // 1. Dark/Light Mode Management with LocalStorage & live system preference sync
     const html = document.documentElement;
     const themeBtn = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('vibe_theme');
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const systemPrefersDark = colorSchemeQuery.matches;
     
-    const currentTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+    const urlTheme = new URLSearchParams(window.location.search).get('theme');
+    const currentTheme = (urlTheme === 'dark' || urlTheme === 'light') ? urlTheme : (savedTheme || (systemPrefersDark ? 'dark' : 'light'));
     html.setAttribute('data-theme', currentTheme);
     updateThemeIcon(currentTheme);
+
+    if (colorSchemeQuery && typeof colorSchemeQuery.addEventListener === 'function') {
+        colorSchemeQuery.addEventListener('change', function(e) {
+            if (!localStorage.getItem('vibe_theme')) {
+                const autoTheme = e.matches ? 'dark' : 'light';
+                html.setAttribute('data-theme', autoTheme);
+                updateThemeIcon(autoTheme);
+            }
+        });
+    }
 
     if (themeBtn) {
         themeBtn.addEventListener('click', function() {
@@ -140,14 +152,27 @@
             }
         });
 
-        // Display empty state if needed
-        if (emptyMsg) {
-            emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+        // Check if Flagship Oxist matches current category / search query
+        const flagship = document.getElementById('flagshipOxist');
+        const oxistKeywords = 'oxist baofish stockfish chess cờ vua ai engine c++ python pyside6 premove puzzle extension studio';
+        const oxistMatchesCat = (activeCategory === 'all' || activeCategory === 'tools' || activeCategory === 'games');
+        const oxistMatchesQuery = !query || oxistKeywords.includes(query);
+        const showOxist = oxistMatchesCat && oxistMatchesQuery;
+
+        if (flagship && query) {
+            flagship.style.display = showOxist ? 'block' : 'none';
+        } else if (flagship) {
+            flagship.style.display = 'block';
         }
 
-        // Count display: +1 for Flagship Fwrt when all or tools is selected
+        // Display empty state only if neither grid cards nor Flagship match
+        if (emptyMsg) {
+            emptyMsg.style.display = (visibleCount === 0 && !showOxist) ? 'block' : 'none';
+        }
+
+        // Count display: +1 for Flagship Oxist when all, tools, or games is selected
         if (counterBadge) {
-            const extra = (activeCategory === 'all' || activeCategory === 'tools') ? 1 : 0;
+            const extra = showOxist ? 1 : 0;
             counterBadge.textContent = visibleCount + extra;
         }
     }
