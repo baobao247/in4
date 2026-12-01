@@ -1,613 +1,1004 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
-    <title>bari0xit · Software Engineer &amp; Portfolio Hub</title>
-    
-    <!-- SEO & Social Meta Tags -->
-    <meta name="description" content="Portfolio các dự án AI, Desktop Studio (Oxist · BaoFish 1.4) & tiện ích web hiệu năng cao, Local-First được thiết kế & phát triển bởi bari0xit (Dương Gia Bảo).">
-    <meta property="og:title" content="bari0xit · Software Engineer & Creative Developer">
-    <meta property="og:description" content="Hệ sinh thái công cụ AI, Desktop Studio (Oxist · BaoFish 1.4) và tiện ích web client-side độc lập, tối ưu hiệu năng.">
-    <meta property="og:image" content="1000183171.png">
-    <meta property="og:type" content="website">
-    <link rel="icon" href="1000183171.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){try{var p=new URLSearchParams(location.search).get('theme'),s=localStorage.getItem('bari_theme')||localStorage.getItem('vibe_theme'),o=(p==='dark'||p==='light')?p:(s==='dark'||s==='light')?s:null,m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=o||'light dark';var d=o||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=d;}catch(e){}})();
+  </script>
 
-    <!-- Fonts & Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <title>bari0xit · Software Engineer &amp; Portfolio Hub</title>
+  <meta name="description" content="Portfolio các dự án AI, Desktop Studio (Oxist · BaoFish 1.4) &amp; tiện ích web hiệu năng cao, Local-First được thiết kế &amp; phát triển bởi bari0xit (Dương Gia Bảo).">
+  <meta name="author" content="Dương Gia Bảo (bari0xit)">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="canonical" href="https://baobao247.github.io/in4/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/avatar-256.jpg" type="image/jpeg">
 
-    <link rel="stylesheet" href="css/style.css">
+  <!-- OpenGraph & Twitter Cards -->
+  <meta property="og:title" content="bari0xit · Software Engineer &amp; Creative Developer">
+  <meta property="og:description" content="Hệ sinh thái công cụ AI, Desktop Studio (Oxist · BaoFish 1.4) và tiện ích web client-side độc lập, tối ưu hiệu năng.">
+  <meta property="og:image" content="https://baobao247.github.io/in4/assets/avatar-256.jpg">
+  <meta property="og:url" content="https://baobao247.github.io/in4/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="bari0xit Portfolio Hub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="bari0xit · Software Engineer &amp; Portfolio Hub">
+  <meta name="twitter:description" content="Hệ sinh thái công cụ AI, Desktop Studio (Oxist · BaoFish 1.4) và tiện ích web Local-First của Dương Gia Bảo.">
+  <meta name="twitter:image" content="https://baobao247.github.io/in4/assets/avatar-256.jpg">
+
+  <!-- Structured Data (Person Schema) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Dương Gia Bảo",
+      "alternateName": "bari0xit",
+      "jobTitle": "Software Engineer & Creative Developer",
+      "url": "https://baobao247.github.io/in4/",
+      "image": "https://baobao247.github.io/in4/assets/avatar-256.jpg",
+      "email": "mailto:zsbao40@gmail.com",
+      "sameAs": [
+        "https://github.com/baobao247",
+        "https://www.facebook.com/dgb.giabao",
+        "https://www.linkedin.com/in/gia-b%E1%BA%A3o-d%C6%B0%C6%A1ng-669271446"
+      ]
+    }
+  </script>
+
+  <!-- Fonts (Zero External Icon CDN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Bỏ qua đến nội dung chính</a>
 
-    <!-- Ambient Floating Orbs -->
-    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
-    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
-    <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+  <div class="glass-panel">
 
-    <div class="glass-panel">
-
-        <!-- Top Action Bar (Master Hub Link & Theme Switcher) -->
-        <div class="top-action-bar" style="justify-content: flex-end;">
-
-            <div style="display:flex; align-items:center; gap:10px;">
-                <button class="btn-theme-toggle" id="themeToggle" aria-label="Đổi giao diện Sáng/Tối" title="Chuyển chế độ Sáng / Tối">
-                    <i class="fas fa-moon"></i>
-                </button>
-            </div>
+    <!-- ============================================================
+         SITE HEADER: HUB CHROME + EDITORIAL PROFILE HERO
+         ============================================================ -->
+    <header class="site-header">
+      <div class="top-action-bar">
+        <div class="hub-identity-pill" aria-label="bari0xit Portfolio Hub">
+          <span class="hub-live-dot" aria-hidden="true"></span>
+          <span>bari0xit · hub</span>
         </div>
 
-        <!-- Profile Section -->
-        <header class="profile">
-            <div class="avatar-frame">
-                <img src="1000183171.png" onerror="this.onerror=null;this.src='https://i.ibb.co/23ByT0sb/1000183171.png'" alt="bari0xit avatar" loading="eager">
-                <span class="avatar-status-dot" title="Sẵn sàng sáng tạo"></span>
-            </div>
-            <div class="profile-content">
-                <div class="profile-title-row">
-                    <h1>bari0xit</h1>
-                    <span class="profile-alias">Dương Gia Bảo</span>
-                </div>
-                <div class="title-tag">
-                    <i class="fas fa-code" style="color:#6366f1;"></i>
-                    <span><span class="vibe-text">Software Engineer</span> · <span class="gemini-text">Creative Developer</span></span>
-                    <span style="font-weight:700; color:#06b6d4;">· Web Craftsmanship</span>
-                </div>
-                
-                <!-- Social & Contact Hub -->
-                <div class="social-bar">
-                    <a href="https://github.com/baobao247" target="_blank" rel="noopener" class="social-link" title="GitHub Profile">
-                        <i class="fab fa-github"></i>
-                        <span>GitHub</span>
-                    </a>
-                    <a href="https://www.facebook.com/dgb.giabao" target="_blank" rel="noopener" class="social-link" title="Facebook Profile">
-                        <i class="fab fa-facebook"></i>
-                        <span>Facebook</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/gia-b%E1%BA%A3o-d%C6%B0%C6%A1ng-669271446" target="_blank" rel="noopener" class="social-link" title="LinkedIn Profile">
-                        <i class="fab fa-linkedin"></i>
-                        <span>LinkedIn</span>
-                    </a>
-                    <button class="social-link" id="copyEmailBtn" data-email="zsbao40@gmail.com" title="Bấm để sao chép Email">
-                        <i class="fas fa-envelope"></i>
-                        <span>zsbao40@gmail.com</span>
-                    </button>
-                </div>
-            </div>
-        </header>
+        <div class="top-controls">
+          <button type="button" class="btn-cmd-trigger" id="openCmdPalette" aria-label="Mở bảng tìm kiếm nhanh (Ctrl+K)" title="Tìm nhanh dự án &amp; thao tác (Ctrl+K)">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="cmd-label-text">Tìm nhanh...</span>
+            <kbd class="kbd-pill" aria-hidden="true">Ctrl K</kbd>
+          </button>
 
-        <!-- ============================================================
-             SECTION SWITCHER: PROJECT vs INDIVIDUAL (2 CHUYÊN MỤC)
-             ============================================================ -->
-        <div class="view-switch-container reveal">
-            <div class="view-switch-tabs" role="tablist">
-                <button class="view-tab-btn active" id="viewTabProjects" data-view="project" role="tab" aria-selected="true">
-                    <i class="fas fa-layer-group"></i>
-                    <span>Dự Án &amp; Tiện Ích</span>
-                    <span class="tab-badge" id="badgeProjectCount">9</span>
-                </button>
-                <button class="view-tab-btn" id="viewTabIndividual" data-view="individual" role="tab" aria-selected="false">
-                    <i class="fas fa-heart"></i>
-                    <span>Cá Nhân & Kỷ Niệm</span>
-                    <span class="tab-badge tab-badge-pink" id="badgeIndividualCount">2</span>
-                </button>
-            </div>
+          <button type="button" class="btn-theme-toggle" id="themeToggle" aria-label="Chuyển chế độ Sáng / Tối" title="Chuyển chế độ Sáng / Tối">
+            <svg class="icon icon-md icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg class="icon icon-md icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="profile">
+        <div class="avatar-frame">
+          <img
+            id="profileAvatar"
+            src="assets/avatar-256.jpg"
+            width="120"
+            height="120"
+            fetchpriority="high"
+            decoding="async"
+            alt="Ảnh đại diện bari0xit — Dương Gia Bảo"
+          >
+          <span class="avatar-status-dot" title="Sẵn sàng sáng tạo" aria-hidden="true"></span>
         </div>
 
-        <!-- ============================================================
-             VIEW 1: PROJECTS & WEB UTILITIES
-             ============================================================ -->
-        <section id="sectionProjects" class="view-section active">
+        <div class="profile-content">
+          <div class="profile-title-row">
+            <h1>bari0xit</h1>
+            <span class="profile-alias">Dương Gia Bảo</span>
+          </div>
 
-            <!-- FLAGSHIP PROJECT — Oxist (BaoFish 1.4 Chess AI Studio) -->
-            <div class="featured-wrap reveal" id="flagshipOxist">
-                <div class="featured-card featured-card-oxist">
-                    <div class="featured-card-inner">
-                        <span class="featured-ribbon featured-ribbon-oxist"><i class="fas fa-crown"></i> FLAGSHIP · TÂM ĐIỂM</span>
+          <div class="title-tag">
+            <svg class="icon icon-sm title-tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span><span class="vibe-text">Software Engineer</span> · <span class="gemini-text">Creative Developer</span></span>
+            <span class="craft-accent">· Web Craftsmanship</span>
+          </div>
 
-                        <div class="featured-info">
-                            <div class="featured-brand-row">
-                                <div class="featured-icon featured-icon-oxist">
-                                    <img src="assets/oxist_logo_128.png" alt="Oxist Logo" width="44" height="44" loading="eager">
-                                </div>
-                                <div>
-                                    <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
-                                        <h3>Oxist</h3>
-                                        <span class="featured-version-pill">v30112026</span>
-                                    </div>
-                                    <span class="featured-sub featured-sub-oxist">BaoFish 1.4 · Chess AI &amp; Tactical Studio</span>
-                                </div>
-                            </div>
-                            <p class="featured-desc">
-                                Dự án tâm điểm hiện tại: hệ thống phân tích &amp; tự động hóa cờ vua thời gian thực cho <strong>Chess.com</strong> và <strong>Lichess</strong>, chạy trên nhân C++ tùy biến <strong>BaoFish 1.4</strong> (fork Stockfish 19, biên dịch Universal 8-ISA + PGO) kết hợp Premove PWSP v3, tự học giải đố D22 và cảm biến Chrome MV3 siêu nhẹ.
-                            </p>
-                            <ul class="featured-highlights">
-                                <li><i class="fas fa-check-circle"></i><span>Nhân C++ <strong>BaoFish 1.4</strong> (<code>PuzzleMode</code> · <code>KillerMate v2</code> · <code>AttackBias</code>) — 100% khách quan khi giải đố &amp; chiếu hết siêu tốc khi thực chiến</span></li>
-                                <li><i class="fas fa-check-circle"></i><span>Thuật toán Premove <strong>PWSP v3</strong> khóa Top-2 nhánh sâu trong <strong>~298ms</strong>, 177 GM/Puzzle Seeds &amp; Tự học D22 xuyên ván</span></li>
-                                <li><i class="fas fa-check-circle"></i><span>Studio 4 tab tối giản (PySide6 · 4 Theme) + Cảm biến <strong>Chrome MV3 (138KB)</strong> với SVG Vòng Khóa Vua &amp; Radar Bẫy</span></li>
-                            </ul>
-                            <div class="featured-actions">
-                                <a href="https://github.com/baobao247/oxist" target="_blank" rel="noopener" class="btn-featured btn-featured-oxist">
-                                    <i class="fab fa-github"></i>
-                                    <span>Khám phá Oxist trên GitHub</span>
-                                    <i class="fas fa-arrow-right"></i>
-                                </a>
-                                <a href="https://github.com/baobao247/oxist/releases/latest" target="_blank" rel="noopener" class="btn-featured-secondary">
-                                    <i class="fas fa-download"></i>
-                                    <span>Tải bản Windows x64</span>
-                                </a>
-                            </div>
-                        </div>
+          <nav class="social-bar" aria-label="Liên kết mạng xã hội và liên hệ">
+            <a href="https://github.com/baobao247" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub Profile">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              <span>GitHub</span>
+            </a>
 
-                        <!-- Oxist Tactical Chess Studio Visual -->
-                        <div class="featured-visual" aria-hidden="true">
-                            <div class="featured-visual-mock oxist-visual-mock">
-                                <div class="oxist-mock-header">
-                                    <div class="mock-bar" style="margin-bottom:0;">
-                                        <span class="mock-dot" style="background:#ef4444;"></span>
-                                        <span class="mock-dot" style="background:#f59e0b;"></span>
-                                        <span class="mock-dot" style="background:#10b981;"></span>
-                                    </div>
-                                    <span class="oxist-mock-title">BaoFish 1.4 · Universal PGO</span>
-                                    <span class="oxist-mock-badge">!! Bg5 · +4.47</span>
-                                </div>
-                                <svg class="featured-visual-svg" viewBox="0 0 280 186" xmlns="http://www.w3.org/2000/svg">
-                                    <defs>
-                                        <linearGradient id="oxEvalGrad" x1="0" y1="1" x2="0" y2="0">
-                                            <stop offset="0%" stop-color="#059669"/>
-                                            <stop offset="100%" stop-color="#34d399"/>
-                                        </linearGradient>
-                                        <linearGradient id="oxArrowBest" x1="0" y1="1" x2="1" y2="0">
-                                            <stop offset="0%" stop-color="#10b981"/>
-                                            <stop offset="100%" stop-color="#38bdf8"/>
-                                        </linearGradient>
-                                        <marker id="oxHeadBest" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
-                                            <path d="M0,0 L6,3 L0,6 Z" fill="#38bdf8"/>
-                                        </marker>
-                                        <marker id="oxHeadPre" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
-                                            <path d="M0,0 L6,3 L0,6 Z" fill="#a78bfa"/>
-                                        </marker>
-                                    </defs>
-                                    <!-- Eval Bar -->
-                                    <rect x="8" y="8" width="14" height="170" rx="5" fill="#1e293b" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
-                                    <rect x="9" y="34" width="12" height="143" rx="4" fill="url(#oxEvalGrad)"/>
-                                    <text x="15" y="26" text-anchor="middle" font-size="7" font-weight="800" fill="#34d399" font-family="Inter,sans-serif">+4.5</text>
+            <a href="https://www.facebook.com/dgb.giabao" target="_blank" rel="noopener noreferrer" class="social-link" title="Facebook Profile">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              <span>Facebook</span>
+            </a>
 
-                                    <!-- 6x5 Stylized Chess Tactical Board -->
-                                    <g transform="translate(32, 8)">
-                                        <rect x="0" y="0" width="240" height="170" rx="10" fill="#0f172a" stroke="rgba(52,211,153,0.28)" stroke-width="1.2"/>
-                                        <!-- Light/Dark Tiles (6 cols x 5 rows, 40x34 each) -->
-                                        <rect x="0" y="0" width="40" height="34" rx="2" fill="#1e293b"/>
-                                        <rect x="80" y="0" width="40" height="34" fill="#1e293b"/>
-                                        <rect x="160" y="0" width="40" height="34" fill="#1e293b"/>
-                                        <rect x="40" y="34" width="40" height="34" fill="#1e293b"/>
-                                        <rect x="120" y="34" width="40" height="34" fill="#1e293b"/>
-                                        <rect x="200" y="34" width="40" height="34" fill="#1e293b"/>
-                                        <rect x="0" y="68" width="40" height="34" fill="#1e293b"/>
-                                        <rect x="80" y="68" width="40" height="34" fill="#1e293b"/>
-                                        <rect x="160" y="68" width="40" height="34" fill="#1e293b"/>
-                                        <rect x="40" y="102" width="40" height="34" fill="#1e293b"/>
-                                        <rect x="120" y="102" width="40" height="34" fill="#1e293b"/>
-                                        <rect x="200" y="102" width="40" height="34" fill="#1e293b"/>
-                                        <rect x="0" y="136" width="40" height="34" fill="#1e293b"/>
-                                        <rect x="80" y="136" width="40" height="34" fill="#1e293b"/>
-                                        <rect x="160" y="136" width="40" height="34" fill="#1e293b"/>
+            <a href="https://www.linkedin.com/in/gia-b%E1%BA%A3o-d%C6%B0%C6%A1ng-669271446" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn Profile">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>LinkedIn</span>
+            </a>
 
-                                        <!-- Highlighted Origin & Target Squares -->
-                                        <rect x="80" y="102" width="40" height="34" fill="rgba(16,185,129,0.22)"/>
-                                        <rect x="160" y="34" width="40" height="34" fill="rgba(56,189,248,0.22)"/>
+            <button type="button" class="social-link" id="copyEmailBtn" data-email="zsbao40@gmail.com" title="Bấm để sao chép Email">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>zsbao40@gmail.com</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
 
-                                        <!-- Crimson King-Danger Reticle on g6 -->
-                                        <circle cx="180" cy="17" r="14" fill="rgba(239,68,68,0.16)" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="4 3"/>
-                                        <text x="180" y="23" text-anchor="middle" font-size="18" fill="#fda4af" font-family="serif">♚</text>
+    <!-- ============================================================
+         MAIN WORKSPACE
+         ============================================================ -->
+    <main id="mainContent">
 
-                                        <!-- Tactical Pieces -->
-                                        <text x="100" y="126" text-anchor="middle" font-size="19" fill="#e2e8f0" font-family="serif">♗</text>
-                                        <text x="60" y="160" text-anchor="middle" font-size="19" fill="#e2e8f0" font-family="serif">♕</text>
-                                        <text x="140" y="160" text-anchor="middle" font-size="19" fill="#cbd5e1" font-family="serif">♘</text>
-                                        <text x="100" y="24" text-anchor="middle" font-size="18" fill="#94a3b8" font-family="serif">♛</text>
-                                        <text x="220" y="57" text-anchor="middle" font-size="17" fill="#94a3b8" font-family="serif">♜</text>
+      <!-- WAI-ARIA Tab Switcher: Projects vs Individual -->
+      <div class="view-switch-container reveal">
+        <div class="view-switch-tabs" id="viewSwitchTabs" role="tablist" aria-label="Chuyên mục Portfolio">
+          <button
+            type="button"
+            class="view-tab-btn active"
+            id="viewTabProjects"
+            data-view="project"
+            role="tab"
+            aria-selected="true"
+            aria-controls="sectionProjects"
+            tabindex="0"
+          >
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+            <span>Dự Án &amp; Tiện Ích</span>
+            <span class="tab-badge" id="badgeProjectCount">9</span>
+          </button>
 
-                                        <!-- Emerald Best Move Arrow (!! Bg5) -->
-                                        <line x1="108" y1="112" x2="171" y2="57" stroke="url(#oxArrowBest)" stroke-width="4.5" stroke-linecap="round" marker-end="url(#oxHeadBest)"/>
-                                        <!-- Violet Dashed PWSP v3 Premove Arrow -->
-                                        <path d="M68,144 Q112,92 168,58" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round" marker-end="url(#oxHeadPre)"/>
+          <button
+            type="button"
+            class="view-tab-btn"
+            id="viewTabIndividual"
+            data-view="individual"
+            role="tab"
+            aria-selected="false"
+            aria-controls="sectionIndividual"
+            tabindex="-1"
+          >
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <span>Cá Nhân &amp; Kỷ Niệm</span>
+            <span class="tab-badge tab-badge-pink" id="badgeIndividualCount">2</span>
+          </button>
+        </div>
+      </div>
 
-                                        <!-- Brilliant !! Tag Badge -->
-                                        <rect x="184" y="36" width="24" height="14" rx="7" fill="#06b6d4"/>
-                                        <text x="196" y="46" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a" font-family="Inter,sans-serif">!!</text>
-                                    </g>
-                                </svg>
-                                <div class="oxist-mock-metrics">
-                                    <span><i class="fas fa-bolt"></i> PWSP v3 · 298ms</span>
-                                    <span><i class="fas fa-puzzle-piece"></i> D22 Puzzle</span>
-                                    <span><i class="fas fa-brain"></i> 177 Seeds</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <!-- ============================================================
+           TABPANEL 1: FLAGSHIP OXIST + 8 WEB APPS
+           ============================================================ -->
+      <section
+        id="sectionProjects"
+        class="view-section active"
+        role="tabpanel"
+        aria-labelledby="viewTabProjects"
+      >
 
-            <!-- Filters + Real-time Search -->
-            <div class="filter-container reveal">
-                <div class="filter-tabs" id="filterTabs">
-                    <button class="filter-btn active" data-category="all"><i class="fas fa-border-all"></i> Tất cả</button>
-                    <button class="filter-btn" data-category="tools"><i class="fas fa-wrench"></i> Tiện ích &amp; Công cụ</button>
-                    <button class="filter-btn" data-category="study"><i class="fas fa-graduation-cap"></i> Học tập &amp; Điểm số</button>
-                    <button class="filter-btn" data-category="games"><i class="fas fa-gamepad"></i> Game &amp; Giải trí</button>
-                </div>
-                <div class="search-box">
-                    <i class="fas fa-search"></i>
-                    <input type="text" id="searchInput" placeholder="Tìm tên hoặc #tag..." aria-label="Tìm kiếm sản phẩm">
-                    <button id="clearSearchBtn" class="clear-search-btn" title="Xóa tìm kiếm" aria-label="Xóa"><i class="fas fa-times"></i></button>
-                </div>
-            </div>
-
-            <!-- Projects Grid (8 Items) -->
-            <div class="project-grid" id="projectGrid">
-
-                <!-- 1. Fwrt (Flowchart Studio — Featured Web App) -->
-                <a href="https://baobao247.github.io/fwrt/" target="_blank" rel="noopener" class="project-card reveal" data-category="tools" style="--card-color: #7c3aed;">
-                    <span class="card-star-pill"><i class="fas fa-star"></i> Featured</span>
-                    <span class="live-dot" title="Đang hoạt động"></span>
-                    <div class="card-icon"><i class="fas fa-diagram-project"></i></div>
-                    <h3>Fwrt — Flowchart Studio</h3>
-                    <p class="project-desc">
-                        Công cụ thiết kế sơ đồ &amp; flowchart trực quan trên trình duyệt thuần JS: đường nối tự né node mượt mà, thước căn gióng chuẩn Figma, Undo/Redo vô hạn và xuất PNG sắc nét.
-                    </p>
-                    <div class="tool-tags">
-                        <span>#flowchart</span>
-                        <span>#diagram</span>
-                        <span>#smart-guides</span>
-                        <span>#client-side</span>
-                    </div>
-                    <div class="btn-project"><span>Khám phá Fwrt</span><i class="fas fa-arrow-right"></i></div>
-                </a>
-
-                <!-- 1. PicDF -->
-                <a href="https://baobao247.github.io/picdf/" target="_blank" rel="noopener" class="project-card reveal" data-category="tools" style="--card-color: #e11d48;">
-                    <span class="live-dot" title="Đang hoạt động"></span>
-                    <div class="card-icon"><i class="fas fa-file-pdf"></i></div>
-                    <h3>PicDF</h3>
-                    <p class="project-desc">
-                        Gộp hàng loạt ảnh và xuất ra tệp PDF trong nháy mắt. Xử lý trực tiếp hoàn toàn trên trình duyệt, xoay ảnh, căn lề và đóng watermark, không cần upload server.
-                    </p>
-                    <div class="tool-tags">
-                        <span>#pdf</span>
-                        <span>#convert</span>
-                        <span>#client-side</span>
-                        <span>#bảo mật</span>
-                    </div>
-                    <div class="btn-project"><span>Mở PicDF</span><i class="fas fa-arrow-right"></i></div>
-                </a>
-
-                <!-- 2. Word Counter Pro -->
-                <a href="https://baobao247.github.io/wordcounter/" target="_blank" rel="noopener" class="project-card reveal" data-category="tools" style="--card-color: #06b6d4;">
-                    <span class="live-dot" title="Đang hoạt động"></span>
-                    <div class="card-icon"><i class="fas fa-file-lines"></i></div>
-                    <h3>Word Counter Pro</h3>
-                    <p class="project-desc">
-                        Phân tích văn bản thời gian thực: đếm từ, ký tự, tần suất từ, đo byte UTF-8, nhận diện giọng nói STT và đọc to TTS tiếng Việt.
-                    </p>
-                    <div class="tool-tags">
-                        <span>#đếm từ</span>
-                        <span>#ký tự</span>
-                        <span>#tiếng Việt</span>
-                        <span>#find-replace</span>
-                    </div>
-                    <div class="btn-project"><span>Sử dụng ngay</span><i class="fas fa-arrow-right"></i></div>
-                </a>
-
-                <!-- 3. Flashcard Pro -->
-                <a href="https://baobao247.github.io/flashcard/" target="_blank" rel="noopener" class="project-card reveal" data-category="study" style="--card-color: #8b5cf6;">
-                    <span class="live-dot" title="Đang hoạt động"></span>
-                    <div class="card-icon"><i class="fas fa-brain"></i></div>
-                    <h3>Flashcard Pro</h3>
-                    <p class="project-desc">
-                        Học từ vựng thông minh theo phương pháp lặp lại ngắt quãng (SRS). Tự động nạp bộ thẻ mẫu, đánh dấu từ khó và lưu tiến trình ôn thi cá nhân.
-                    </p>
-                    <div class="tool-tags">
-                        <span>#flashcard</span>
-                        <span>#srs</span>
-                        <span>#từ vựng</span>
-                        <span>#ôn tập</span>
-                    </div>
-                    <div class="btn-project"><span>Bắt đầu học</span><i class="fas fa-arrow-right"></i></div>
-                </a>
-
-                <!-- 4. Tính Điểm -->
-                <a href="https://baobao247.github.io/tinhdiem/" target="_blank" rel="noopener" class="project-card reveal" data-category="study" style="--card-color: #10b981;">
-                    <span class="live-dot" title="Đang hoạt động"></span>
-                    <div class="card-icon"><i class="fas fa-calculator"></i></div>
-                    <h3>Tính Điểm Học Tập & THPT</h3>
-                    <p class="project-desc">
-                        Bộ công cụ tính điểm trung bình GPA tín chỉ, xét tốt nghiệp THPT chuẩn Bộ GD&ĐT 2025 và dự đoán tổ hợp môn xét tuyển Đại học.
-                    </p>
-                    <div class="tool-tags">
-                        <span>#tính điểm</span>
-                        <span>#GPA</span>
-                        <span>#tốt nghiệp THPT</span>
-                        <span>#xét tuyển</span>
-                    </div>
-                    <div class="btn-project"><span>Tính điểm ngay</span><i class="fas fa-arrow-right"></i></div>
-                </a>
-
-                <!-- 5. Trắc nghiệm Pro -->
-                <a href="https://baobao247.github.io/tracnghiem/" target="_blank" rel="noopener" class="project-card reveal" data-category="study" style="--card-color: #f59e0b;">
-                    <span class="live-dot" title="Đang hoạt động"></span>
-                    <div class="card-icon"><i class="fas fa-list-check"></i></div>
-                    <h3>Luyện Thi Trắc Nghiệm Pro</h3>
-                    <p class="project-desc">
-                        Tự động trích xuất câu hỏi từ DOCX, PDF, text dán. Chế độ luyện tập tức thì (Instant Feedback), xáo trộn câu hỏi và ôn lại câu sai dễ dàng.
-                    </p>
-                    <div class="tool-tags">
-                        <span>#quiz</span>
-                        <span>#trắc nghiệm</span>
-                        <span>#instant feedback</span>
-                        <span>#ôn luyện</span>
-                    </div>
-                    <div class="btn-project"><span>Làm bài quiz</span><i class="fas fa-arrow-right"></i></div>
-                </a>
-
-                <!-- 6. Poker Hold'em Pro -->
-                <a href="https://baobao247.github.io/pokerhe/" target="_blank" rel="noopener" class="project-card reveal" data-category="games" style="--card-color: #eab308;">
-                    <span class="live-dot" title="Đang hoạt động"></span>
-                    <div class="card-icon"><i class="fas fa-shield-halved"></i></div>
-                    <h3>Poker Hold'em Pro</h3>
-                    <p class="project-desc">
-                        Texas Hold'em đấu trí với bot AI thông minh. Tích hợp máy tính tỷ lệ thắng Win Equity thời gian thực, Outs Radar và 4 màu bàn nỉ VIP.
-                    </p>
-                    <div class="tool-tags">
-                        <span>#poker</span>
-                        <span>#texas holdem</span>
-                        <span>#win equity</span>
-                        <span>#bot AI</span>
-                    </div>
-                    <div class="btn-project"><span>Vào bàn đấu</span><i class="fas fa-arrow-right"></i></div>
-                </a>
-
-                <!-- 7. Bài Cào Rix Pro -->
-                <a href="https://baobao247.github.io/3cao/" target="_blank" rel="noopener" class="project-card reveal" data-category="games" style="--card-color: #ec4899;">
-                    <span class="live-dot" title="Đang hoạt động"></span>
-                    <div class="card-icon"><i class="fas fa-dice"></i></div>
-                    <h3>Bài Cào Rix Pro (3 Cây)</h3>
-                    <p class="project-desc">
-                        Game bài 3 lá dân gian kịch tính với chế độ vuốt nặn bài 3D cảm ứng chân thực, 4 giao diện bàn VIP, âm thanh sống động và cứu trợ vốn.
-                    </p>
-                    <div class="tool-tags">
-                        <span>#bài cào</span>
-                        <span>#3 cây</span>
-                        <span>#nặn bài 3D</span>
-                        <span>#game Việt</span>
-                    </div>
-                    <div class="btn-project"><span>Nặn bài ngay</span><i class="fas fa-arrow-right"></i></div>
-                </a>
-
-                <!-- Empty Search Message -->
-                <div class="empty-filter" id="emptyMsg">
-                    <i class="fas fa-magnifying-glass"></i>
-                    <p>Không tìm thấy sản phẩm nào khớp với từ khóa tìm kiếm của bạn.</p>
+        <!-- FLAGSHIP PROJECT — Oxist (BaoFish 1.4 Chess AI Studio) -->
+        <article class="featured-wrap reveal" id="flagshipOxist">
+          <div class="featured-card-oxist bento-spotlight">
+            <div class="featured-card-inner">
+              <div class="featured-info">
+                <div class="featured-top-meta">
+                  <span class="featured-ribbon-oxist">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>
+                    <span>FLAGSHIP · TÂM ĐIỂM</span>
+                  </span>
+                  <span class="featured-version-pill">v30112026</span>
                 </div>
 
-            </div>
-        </section>
-
-        <!-- ============================================================
-             VIEW 2: INDIVIDUAL & MEMORIES (2 WEB SINH NHẬT)
-             ============================================================ -->
-        <section id="sectionIndividual" class="view-section">
-
-            <!-- Individual Hero Intro -->
-            <div class="individual-hero reveal">
-                <div class="indiv-badge">
-                    <i class="fas fa-heart-pulse"></i>
-                    <span>Không Gian Cá Nhân & Kỷ Niệm</span>
+                <div class="featured-brand-row">
+                  <div class="featured-icon-oxist">
+                    <img src="assets/oxist_logo_128.png" alt="Logo Oxist" width="44" height="44" decoding="async">
+                  </div>
+                  <div>
+                    <h2>Oxist</h2>
+                    <span class="featured-sub-oxist">BaoFish 1.4 · Chess AI &amp; Tactical Studio</span>
+                  </div>
                 </div>
-                <h2>Những Trang Web Kỷ Niệm & Sinh Nhật Độc Bản</h2>
-                <p>
-                    Bộ sưu tập các website đếm ngược sinh nhật được thiết kế riêng tư, tỉ mỉ với hiệu ứng cảm ứng đa điểm, máy phát nhạc chill lofi và lưu trữ những lời chúc ý nghĩa của tuổi trẻ.
+
+                <p class="featured-desc">
+                  Dự án tâm điểm hiện tại: hệ thống phân tích &amp; tự động hóa cờ vua thời gian thực cho <strong>Chess.com</strong> và <strong>Lichess</strong>, chạy trên nhân C++ tùy biến <strong>BaoFish 1.4</strong> (fork Stockfish 19, biên dịch Universal 8-ISA + PGO) kết hợp Premove PWSP v3, tự học giải đố D22 và cảm biến Chrome MV3 siêu nhẹ.
                 </p>
-            </div>
 
-            <!-- Individual Grid (2 Birthday Projects: 2405 & 4409) -->
-            <div class="individual-grid">
+                <ul class="featured-highlights">
+                  <li>
+                    <svg class="icon icon-sm hl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span>Nhân C++ <strong>BaoFish 1.4</strong> (<code>PuzzleMode</code> · <code>KillerMate v2</code> · <code>AttackBias</code>) — 100% khách quan khi giải đố &amp; chiếu hết siêu tốc khi thực chiến</span>
+                  </li>
+                  <li>
+                    <svg class="icon icon-sm hl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span>Thuật toán Premove <strong>PWSP v3</strong> khóa Top-2 nhánh sâu trong <strong>~298ms</strong>, 177 GM/Puzzle Seeds &amp; Tự học D22 xuyên ván</span>
+                  </li>
+                  <li>
+                    <svg class="icon icon-sm hl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span>Studio 4 tab tối giản (PySide6 · 4 Theme) + Cảm biến <strong>Chrome MV3 (138KB)</strong> với SVG Vòng Khóa Vua &amp; Radar Bẫy</span>
+                  </li>
+                </ul>
 
-                <!-- 1. 2405 — Kỷ niệm & Sinh nhật Dương Gia Bảo -->
-                <div class="indiv-card reveal" style="--card-accent: #8b5cf6;">
-                    <div class="indiv-card-badge-row">
-                        <span class="badge-pill badge-primary"><i class="fas fa-crown"></i> Sinh Nhật Tác Giả</span>
-                        <span class="badge-pill badge-outline">24 / 05 / 2008</span>
-                    </div>
-
-                    <div class="indiv-card-header">
-                        <div class="indiv-icon" style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6;">
-                            <i class="fas fa-cake-candles"></i>
-                        </div>
-                        <div>
-                            <h3>2405 — Dương Gia Bảo</h3>
-                            <p class="indiv-sub">Countdown & Life Memories · Đón tuổi 18</p>
-                        </div>
-                    </div>
-
-                    <p class="indiv-desc">
-                        Không gian đếm ngược sinh nhật tuổi 18 của <strong>Dương Gia Bảo</strong>: tích hợp trình phát nhạc chill lofi 8 bài MP3 cục bộ, đồng hồ đo thời gian tồn tại (Life Metrics), cơ chế thổi nến bằng microphone tương tác và gửi lời chúc lưu trữ Google Sheets.
-                    </p>
-
-                    <div class="indiv-features">
-                        <div class="feat-item"><i class="fas fa-music"></i> 8 Bản MP3 Chill Local</div>
-                        <div class="feat-item"><i class="fas fa-microphone"></i> Thổi nến cảm biến Mic</div>
-                        <div class="feat-item"><i class="fas fa-hourglass-half"></i> Life Metrics (Giờ đã sống)</div>
-                        <div class="feat-item"><i class="fas fa-wand-magic-sparkles"></i> Pháo hoa Canvas rực rỡ</div>
-                    </div>
-
-                    <div class="tool-tags" style="margin-top: 1rem;">
-                        <span>#countdown</span>
-                        <span>#sinh nhật 24/05</span>
-                        <span>#dương gia bảo</span>
-                        <span>#lofi player</span>
-                        <span>#tuổi 18</span>
-                        <span>#kỷ niệm</span>
-                    </div>
-
-                    <div class="indiv-action-row">
-                        <a href="https://baobao247.github.io/2405/" target="_blank" rel="noopener" class="btn-indiv-visit">
-                            <span>Khám phá Web 2405</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
+                <div class="featured-actions">
+                  <a href="https://github.com/baobao247/oxist" target="_blank" rel="noopener noreferrer" class="btn-featured">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                    <span>Khám phá Oxist trên GitHub</span>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </a>
+                  <a href="https://github.com/baobao247/oxist/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-featured-secondary">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    <span>Tải bản Windows x64</span>
+                  </a>
                 </div>
+              </div>
 
-                <!-- 2. 4409 — Happy Birthday Nguyễn Thị Tường Vy (Bun) -->
-                <div class="indiv-card reveal" style="--card-accent: #f43f5e;">
-                    <div class="indiv-card-badge-row">
-                        <span class="badge-pill badge-rose"><i class="fas fa-heart"></i> Công Chúa Tường Vy</span>
-                        <span class="badge-pill badge-outline">04 / 04 / 2009</span>
+              <!-- Oxist Tactical Chess Studio Visual (Visible on BOTH Desktop & Mobile) -->
+              <div class="featured-visual" aria-hidden="true">
+                <div class="oxist-visual-mock">
+                  <div class="oxist-mock-header">
+                    <div class="mock-bar">
+                      <span class="mock-dot mock-dot-red"></span>
+                      <span class="mock-dot mock-dot-amber"></span>
+                      <span class="mock-dot mock-dot-emerald"></span>
                     </div>
+                    <span class="oxist-mock-title">BaoFish 1.4 · Universal PGO</span>
+                    <span class="oxist-mock-badge">!! Bg5 · +4.47</span>
+                  </div>
 
-                    <div class="indiv-card-header">
-                        <div class="indiv-icon" style="background: rgba(244, 63, 94, 0.15); color: #f43f5e;">
-                            <i class="fas fa-gift"></i>
-                        </div>
-                        <div>
-                            <h3>4409 — Nguyễn Thị Tường Vy</h3>
-                            <p class="indiv-sub">Bun • Kim Phụng 💖 Happy Birthday Countdown</p>
-                        </div>
-                    </div>
+                  <svg class="featured-visual-svg" viewBox="0 0 280 186" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="oxEvalGrad" x1="0" y1="1" x2="0" y2="0">
+                        <stop offset="0%" stop-color="#059669"/>
+                        <stop offset="100%" stop-color="#34d399"/>
+                      </linearGradient>
+                      <linearGradient id="oxArrowBest" x1="0" y1="1" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#10b981"/>
+                        <stop offset="100%" stop-color="#38bdf8"/>
+                      </linearGradient>
+                      <marker id="oxHeadBest" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+                        <path d="M0,0 L6,3 L0,6 Z" fill="#38bdf8"/>
+                      </marker>
+                      <marker id="oxHeadPre" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+                        <path d="M0,0 L6,3 L0,6 Z" fill="#a78bfa"/>
+                      </marker>
+                    </defs>
+                    <!-- Eval Bar -->
+                    <rect x="8" y="8" width="14" height="170" rx="5" fill="#1e293b" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+                    <rect x="9" y="34" width="12" height="143" rx="4" fill="url(#oxEvalGrad)"/>
+                    <text x="15" y="26" text-anchor="middle" font-size="7" font-weight="700" fill="#34d399" font-family="JetBrains Mono, monospace">+4.5</text>
 
-                    <p class="indiv-desc">
-                        Không gian đếm ngược sinh nhật ngọt ngào, tinh tế dành riêng cho <strong>Nguyễn Thị Tường Vy (Bun)</strong> - 04/04/2009. Trang bị chế độ tiệc sinh nhật Kawaii Party Mode, dây cờ bunting rực rỡ, máy phát nhạc lofi acoustic, pháo hoa Confetti và chụp ảnh lưu giữ kỷ niệm.
-                    </p>
+                    <!-- 6x5 Stylized Chess Tactical Board -->
+                    <g transform="translate(32, 8)">
+                      <rect x="0" y="0" width="240" height="170" rx="10" fill="#0f172a" stroke="rgba(52,211,153,0.28)" stroke-width="1.2"/>
+                      <rect x="0" y="0" width="40" height="34" rx="2" fill="#1e293b"/>
+                      <rect x="80" y="0" width="40" height="34" fill="#1e293b"/>
+                      <rect x="160" y="0" width="40" height="34" fill="#1e293b"/>
+                      <rect x="40" y="34" width="40" height="34" fill="#1e293b"/>
+                      <rect x="120" y="34" width="40" height="34" fill="#1e293b"/>
+                      <rect x="200" y="34" width="40" height="34" fill="#1e293b"/>
+                      <rect x="0" y="68" width="40" height="34" fill="#1e293b"/>
+                      <rect x="80" y="68" width="40" height="34" fill="#1e293b"/>
+                      <rect x="160" y="68" width="40" height="34" fill="#1e293b"/>
+                      <rect x="40" y="102" width="40" height="34" fill="#1e293b"/>
+                      <rect x="120" y="102" width="40" height="34" fill="#1e293b"/>
+                      <rect x="200" y="102" width="40" height="34" fill="#1e293b"/>
+                      <rect x="0" y="136" width="40" height="34" fill="#1e293b"/>
+                      <rect x="80" y="136" width="40" height="34" fill="#1e293b"/>
+                      <rect x="160" y="136" width="40" height="34" fill="#1e293b"/>
 
-                    <div class="indiv-features">
-                        <div class="feat-item"><i class="fas fa-flag"></i> Dây cờ Bunting chúc mừng</div>
-                        <div class="feat-item"><i class="fas fa-sparkles"></i> Pháo hoa Confetti ngọt ngào</div>
-                        <div class="feat-item"><i class="fas fa-headphones"></i> Nhạc nền lofi du dương</div>
-                        <div class="feat-item"><i class="fas fa-camera"></i> Chụp ảnh kỷ niệm thiệp chúc</div>
-                    </div>
+                      <!-- Highlighted Origin & Target Squares -->
+                      <rect x="80" y="102" width="40" height="34" fill="rgba(16,185,129,0.22)"/>
+                      <rect x="160" y="34" width="40" height="34" fill="rgba(56,189,248,0.22)"/>
 
-                    <div class="tool-tags" style="margin-top: 1rem;">
-                        <span>#countdown</span>
-                        <span>#sinh nhật 04/04</span>
-                        <span>#tường vy</span>
-                        <span>#bun</span>
-                        <span>#kawaii mode</span>
-                        <span>#confetti</span>
-                    </div>
+                      <!-- Crimson King-Danger Reticle on g6 -->
+                      <circle cx="180" cy="17" r="14" fill="rgba(239,68,68,0.16)" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="4 3"/>
+                      <text x="180" y="23" text-anchor="middle" font-size="18" fill="#fda4af" font-family="serif">♚</text>
 
-                    <div class="indiv-action-row">
-                        <a href="https://baobao247.github.io/4409/" target="_blank" rel="noopener" class="btn-indiv-visit btn-indiv-rose">
-                            <span>Khám phá Web 4409</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
+                      <!-- Tactical Pieces -->
+                      <text x="100" y="126" text-anchor="middle" font-size="19" fill="#e2e8f0" font-family="serif">♗</text>
+                      <text x="60" y="160" text-anchor="middle" font-size="19" fill="#e2e8f0" font-family="serif">♕</text>
+                      <text x="140" y="160" text-anchor="middle" font-size="19" fill="#cbd5e1" font-family="serif">♘</text>
+                      <text x="100" y="24" text-anchor="middle" font-size="18" fill="#94a3b8" font-family="serif">♛</text>
+                      <text x="220" y="57" text-anchor="middle" font-size="17" fill="#94a3b8" font-family="serif">♜</text>
+
+                      <!-- Emerald Best Move Arrow (!! Bg5) -->
+                      <line x1="108" y1="112" x2="171" y2="57" stroke="url(#oxArrowBest)" stroke-width="4.5" stroke-linecap="round" marker-end="url(#oxHeadBest)"/>
+                      <!-- Violet Dashed PWSP v3 Premove Arrow -->
+                      <path d="M68,144 Q112,92 168,58" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round" marker-end="url(#oxHeadPre)"/>
+
+                      <!-- Brilliant !! Tag Badge -->
+                      <rect x="184" y="36" width="24" height="14" rx="7" fill="#06b6d4"/>
+                      <text x="196" y="46" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">!!</text>
+                    </g>
+                  </svg>
+
+                  <div class="oxist-mock-metrics">
+                    <span>
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+                      PWSP v3 · 298ms
+                    </span>
+                    <span>
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+                      D22 Puzzle
+                    </span>
+                    <span>
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
+                      177 Seeds
+                    </span>
+                  </div>
                 </div>
-
+              </div>
             </div>
-        </section>
+          </div>
+        </article>
 
-        <!-- ============================================================
-             ENGINEERING PHILOSOPHY & CRAFTSMANSHIP
-             ============================================================ -->
-        <section class="ai-zone reveal">
-            <div class="ai-header">
-                <i class="fas fa-layer-group"></i>
-                <h2><span class="vibe-text">Triết Lý Thiết Kế</span> &amp; <span class="gemini-text">Kỹ Thuật Phần Mềm</span></h2>
+        <!-- Category Filters + Real-Time Vietnamese Diacritic-Insensitive Search -->
+        <div class="filter-container reveal">
+          <div class="filter-tabs" id="filterTabs" role="group" aria-label="Lọc dự án theo danh mục">
+            <button type="button" class="filter-btn active" data-category="all" aria-pressed="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span>Tất cả</span>
+              <span class="filter-count" data-count-for="all">9</span>
+            </button>
+            <button type="button" class="filter-btn" data-category="tools" aria-pressed="false">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              <span>Công cụ</span>
+              <span class="filter-count" data-count-for="tools">4</span>
+            </button>
+            <button type="button" class="filter-btn" data-category="study" aria-pressed="false">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+              <span>Học tập</span>
+              <span class="filter-count" data-count-for="study">3</span>
+            </button>
+            <button type="button" class="filter-btn" data-category="games" aria-pressed="false">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+              <span>Game</span>
+              <span class="filter-count" data-count-for="games">3</span>
+            </button>
+          </div>
+
+          <div class="search-box">
+            <svg class="icon icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="text"
+              inputmode="search"
+              autocomplete="off"
+              id="searchInput"
+              placeholder="Tìm tên, không dấu hoặc #tag..."
+              aria-label="Tìm kiếm dự án theo tên hoặc từ khóa"
+            >
+            <kbd id="searchKbdHint" class="kbd-pill search-kbd" aria-hidden="true">/</kbd>
+            <button type="button" id="clearSearchBtn" class="clear-search-btn" hidden title="Xóa tìm kiếm" aria-label="Xóa từ khóa tìm kiếm">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="searchLiveRegion" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+        <h2 class="sr-only">Hệ sinh thái ứng dụng web</h2>
+
+        <!-- Projects Grid (8 Symmetrical Editorial Bento Cards) -->
+        <div class="project-grid" id="projectGrid" data-visible-count="many">
+
+          <!-- 1. Fwrt — Flowchart Studio (Featured Web App) -->
+          <a
+            href="https://baobao247.github.io/fwrt/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card project-card-featured bento-spotlight reveal"
+            data-category="tools"
+            style="--card-accent: #7c3aed; --card-accent-dark: #a78bfa; --card-ink: #6d28d9;"
+          >
+            <div class="card-top-row">
+              <div class="card-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><path d="M10 6.5h4a2 2 0 0 1 2 2V14"/><path d="M6.5 10v4a2 2 0 0 0 2 2H14"/></svg>
+              </div>
+              <div class="card-status-group">
+                <span class="card-star-pill">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/></svg>
+                  Featured
+                </span>
+                <span class="live-dot" title="Đang hoạt động" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3>Fwrt — Flowchart Studio</h3>
+            <p class="project-desc">
+              Công cụ thiết kế sơ đồ &amp; flowchart trực quan trên trình duyệt thuần JS: đường nối tự né node mượt mà, thước căn gióng chuẩn Figma, Undo/Redo vô hạn và xuất PNG sắc nét.
+            </p>
+            <div class="tool-tags">
+              <span>#flowchart</span>
+              <span>#diagram</span>
+              <span>#smart-guides</span>
+              <span>#client-side</span>
+            </div>
+            <div class="btn-project">
+              <span>Khám phá Fwrt</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </a>
+
+          <!-- 2. PicDF -->
+          <a
+            href="https://baobao247.github.io/picdf/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card bento-spotlight reveal"
+            data-category="tools"
+            style="--card-accent: #e11d48; --card-accent-dark: #fb7185; --card-ink: #be123c;"
+          >
+            <div class="card-top-row">
+              <div class="card-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              </div>
+              <span class="live-dot" title="Đang hoạt động" aria-hidden="true"></span>
+            </div>
+            <h3>PicDF</h3>
+            <p class="project-desc">
+              Gộp hàng loạt ảnh và xuất ra tệp PDF trong nháy mắt. Xử lý trực tiếp hoàn toàn trên trình duyệt, xoay ảnh, căn lề và đóng watermark, không cần upload server.
+            </p>
+            <div class="tool-tags">
+              <span>#pdf</span>
+              <span>#convert</span>
+              <span>#client-side</span>
+              <span>#bảo mật</span>
+            </div>
+            <div class="btn-project">
+              <span>Mở PicDF</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </a>
+
+          <!-- 3. Word Counter Pro -->
+          <a
+            href="https://baobao247.github.io/wordcounter/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card bento-spotlight reveal"
+            data-category="tools"
+            style="--card-accent: #0891b2; --card-accent-dark: #22d3ee; --card-ink: #0e7490;"
+          >
+            <div class="card-top-row">
+              <div class="card-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 6.1H3"/><path d="M21 12.1H3"/><path d="M15.1 18H3"/></svg>
+              </div>
+              <span class="live-dot" title="Đang hoạt động" aria-hidden="true"></span>
+            </div>
+            <h3>Word Counter Pro</h3>
+            <p class="project-desc">
+              Phân tích văn bản thời gian thực: đếm từ, ký tự, tần suất từ, đo byte UTF-8, nhận diện giọng nói STT và đọc to TTS tiếng Việt.
+            </p>
+            <div class="tool-tags">
+              <span>#đếm từ</span>
+              <span>#ký tự</span>
+              <span>#tiếng Việt</span>
+              <span>#find-replace</span>
+            </div>
+            <div class="btn-project">
+              <span>Sử dụng ngay</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </a>
+
+          <!-- 4. Flashcard Pro -->
+          <a
+            href="https://baobao247.github.io/flashcard/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card bento-spotlight reveal"
+            data-category="study"
+            style="--card-accent: #8b5cf6; --card-accent-dark: #c4b5fd; --card-ink: #6d28d9;"
+          >
+            <div class="card-top-row">
+              <div class="card-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></svg>
+              </div>
+              <span class="live-dot" title="Đang hoạt động" aria-hidden="true"></span>
+            </div>
+            <h3>Flashcard Pro</h3>
+            <p class="project-desc">
+              Học từ vựng thông minh theo phương pháp lặp lại ngắt quãng (SRS). Tự động nạp bộ thẻ mẫu, đánh dấu từ khó và lưu tiến trình ôn thi cá nhân.
+            </p>
+            <div class="tool-tags">
+              <span>#flashcard</span>
+              <span>#srs</span>
+              <span>#từ vựng</span>
+              <span>#ôn tập</span>
+            </div>
+            <div class="btn-project">
+              <span>Bắt đầu học</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </a>
+
+          <!-- 5. Tính Điểm Học Tập & THPT -->
+          <a
+            href="https://baobao247.github.io/tinhdiem/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card bento-spotlight reveal"
+            data-category="study"
+            style="--card-accent: #10b981; --card-accent-dark: #34d399; --card-ink: #047857;"
+          >
+            <div class="card-top-row">
+              <div class="card-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+              </div>
+              <span class="live-dot" title="Đang hoạt động" aria-hidden="true"></span>
+            </div>
+            <h3>Tính Điểm Học Tập &amp; THPT</h3>
+            <p class="project-desc">
+              Bộ công cụ tính điểm trung bình GPA tín chỉ, xét tốt nghiệp THPT chuẩn Bộ GD&amp;ĐT 2025 và dự đoán tổ hợp môn xét tuyển Đại học.
+            </p>
+            <div class="tool-tags">
+              <span>#tính điểm</span>
+              <span>#GPA</span>
+              <span>#tốt nghiệp THPT</span>
+              <span>#xét tuyển</span>
+            </div>
+            <div class="btn-project">
+              <span>Tính điểm ngay</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </a>
+
+          <!-- 6. Luyện Thi Trắc Nghiệm Pro -->
+          <a
+            href="https://baobao247.github.io/tracnghiem/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card bento-spotlight reveal"
+            data-category="study"
+            style="--card-accent: #f59e0b; --card-accent-dark: #fbbf24; --card-ink: #b45309;"
+          >
+            <div class="card-top-row">
+              <div class="card-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+              </div>
+              <span class="live-dot" title="Đang hoạt động" aria-hidden="true"></span>
+            </div>
+            <h3>Luyện Thi Trắc Nghiệm Pro</h3>
+            <p class="project-desc">
+              Tự động trích xuất câu hỏi từ DOCX, PDF, text dán. Chế độ luyện tập tức thì (Instant Feedback), xáo trộn câu hỏi và ôn lại câu sai dễ dàng.
+            </p>
+            <div class="tool-tags">
+              <span>#quiz</span>
+              <span>#trắc nghiệm</span>
+              <span>#instant feedback</span>
+              <span>#ôn luyện</span>
+            </div>
+            <div class="btn-project">
+              <span>Làm bài quiz</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </a>
+
+          <!-- 7. Poker Hold'em Pro -->
+          <a
+            href="https://baobao247.github.io/pokerhe/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card bento-spotlight reveal"
+            data-category="games"
+            style="--card-accent: #eab308; --card-accent-dark: #facc15; --card-ink: #a16207;"
+          >
+            <div class="card-top-row">
+              <div class="card-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+              </div>
+              <span class="live-dot" title="Đang hoạt động" aria-hidden="true"></span>
+            </div>
+            <h3>Poker Hold'em Pro</h3>
+            <p class="project-desc">
+              Texas Hold'em đấu trí với bot AI thông minh. Tích hợp máy tính tỷ lệ thắng Win Equity thời gian thực, Outs Radar và 4 màu bàn nỉ VIP.
+            </p>
+            <div class="tool-tags">
+              <span>#poker</span>
+              <span>#texas holdem</span>
+              <span>#win equity</span>
+              <span>#bot AI</span>
+            </div>
+            <div class="btn-project">
+              <span>Vào bàn đấu</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </a>
+
+          <!-- 8. Bài Cào Rix Pro -->
+          <a
+            href="https://baobao247.github.io/3cao/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card bento-spotlight reveal"
+            data-category="games"
+            style="--card-accent: #ec4899; --card-accent-dark: #f472b6; --card-ink: #be185d;"
+          >
+            <div class="card-top-row">
+              <div class="card-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></svg>
+              </div>
+              <span class="live-dot" title="Đang hoạt động" aria-hidden="true"></span>
+            </div>
+            <h3>Bài Cào Rix Pro (3 Cây)</h3>
+            <p class="project-desc">
+              Game bài 3 lá dân gian kịch tính với chế độ vuốt nặn bài 3D cảm ứng chân thực, 4 giao diện bàn VIP, âm thanh sống động và cứu trợ vốn.
+            </p>
+            <div class="tool-tags">
+              <span>#bài cào</span>
+              <span>#3 cây</span>
+              <span>#nặn bài 3D</span>
+              <span>#game Việt</span>
+            </div>
+            <div class="btn-project">
+              <span>Nặn bài ngay</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </a>
+
+          <!-- Empty Search State -->
+          <div class="empty-filter" id="emptyMsg" hidden>
+            <div class="empty-filter-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <p>Không tìm thấy sản phẩm nào khớp với từ khóa tìm kiếm của bạn.</p>
+            <button type="button" id="resetFilterBtn" class="btn-reset-filter">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Đặt lại bộ lọc</span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           TABPANEL 2: INDIVIDUAL & MEMORIES (2405 & 4409)
+           ============================================================ -->
+      <section
+        id="sectionIndividual"
+        class="view-section"
+        role="tabpanel"
+        aria-labelledby="viewTabIndividual"
+        hidden
+      >
+        <div class="individual-hero reveal">
+          <div class="indiv-badge">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
+            <span>Không Gian Cá Nhân &amp; Kỷ Niệm</span>
+          </div>
+          <h2>Những Trang Web Kỷ Niệm &amp; Sinh Nhật Độc Bản</h2>
+          <p>
+            Bộ sưu tập các website đếm ngược sinh nhật được thiết kế riêng tư, tỉ mỉ với hiệu ứng cảm ứng đa điểm, máy phát nhạc chill lofi và lưu trữ những lời chúc ý nghĩa của tuổi trẻ.
+          </p>
+        </div>
+
+        <div class="individual-grid">
+
+          <!-- 1. 2405 — Dương Gia Bảo (Dynamic Vietnam UTC+7 Age) -->
+          <article class="indiv-card bento-spotlight reveal" style="--card-accent: #8b5cf6; --card-accent-dark: #c4b5fd; --card-ink: #6d28d9;">
+            <div class="indiv-card-badge-row">
+              <span class="badge-pill badge-primary">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>
+                Sinh Nhật Tác Giả
+              </span>
+              <span class="badge-pill badge-outline">24 / 05 / 2008</span>
             </div>
 
-            <p>
-                Tập trung vào tính độc lập, hiệu năng thuần và trải nghiệm người dùng cao cấp. Toàn bộ tiện ích được xây dựng theo kiến trúc <strong>Client-First</strong>: dữ liệu của bạn luôn nằm trọn trong trình duyệt, không độ trễ mạng và bảo mật tuyệt đối.
+            <div class="indiv-card-header">
+              <div class="indiv-icon indiv-icon-violet" aria-hidden="true">
+                <svg class="icon icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>
+              </div>
+              <div>
+                <h3>2405 — Dương Gia Bảo</h3>
+                <p class="indiv-sub">Countdown &amp; Life Memories · Đón tuổi <span id="baoUpcomingAge">19</span></p>
+              </div>
+            </div>
+
+            <p class="indiv-desc">
+              Không gian đếm ngược sinh nhật tuổi <span id="baoDescAge">19</span> của <strong>Dương Gia Bảo</strong>: tích hợp trình phát nhạc chill lofi 8 bài MP3 cục bộ, đồng hồ đo thời gian tồn tại (Life Metrics), cơ chế thổi nến bằng microphone tương tác và gửi lời chúc lưu trữ Google Sheets.
             </p>
 
-            <div class="vibe-flow">
-                <div class="vibe-step">
-                    <div class="vibe-step-num">1</div>
-                    <div class="vibe-step-icon">🔒</div>
-                    <div class="vibe-step-title">Client-Side First</div>
-                    <div class="vibe-step-desc">100% dữ liệu xử lý cục bộ trên trình duyệt</div>
-                </div>
-                <div class="vibe-arrow"><i class="fas fa-arrow-right"></i></div>
-
-                <div class="vibe-step">
-                    <div class="vibe-step-num">2</div>
-                    <div class="vibe-step-icon">⚡</div>
-                    <div class="vibe-step-title">Zero Overhead</div>
-                    <div class="vibe-step-desc">Không framework nặng nề, tải trang tức thì</div>
-                </div>
-                <div class="vibe-arrow"><i class="fas fa-arrow-right"></i></div>
-
-                <div class="vibe-step">
-                    <div class="vibe-step-num">3</div>
-                    <div class="vibe-step-icon">🎨</div>
-                    <div class="vibe-step-title">Crafted UI/UX</div>
-                    <div class="vibe-step-desc">Micro-interactions 60fps & thiết kế tinh tế</div>
-                </div>
-                <div class="vibe-arrow"><i class="fas fa-arrow-right"></i></div>
-
-                <div class="vibe-step">
-                    <div class="vibe-step-num">4</div>
-                    <div class="vibe-step-icon">🎯</div>
-                    <div class="vibe-step-title">Thực Chiến Cao</div>
-                    <div class="vibe-step-desc">Giải quyết chính xác nhu cầu học tập & làm việc</div>
-                </div>
+            <div class="indiv-features">
+              <div class="feat-item">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                <span>8 Bản MP3 Chill Local</span>
+              </div>
+              <div class="feat-item">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                <span>Thổi nến cảm biến Mic</span>
+              </div>
+              <div class="feat-item">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>
+                <span>Life Metrics (Giờ đã sống)</span>
+              </div>
+              <div class="feat-item">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>
+                <span>Pháo hoa Canvas rực rỡ</span>
+              </div>
             </div>
 
-            <div class="ai-grid">
-                <div class="ai-grid-item">
-                    <div class="number">11</div>
-                    <div class="label">Sản phẩm hoàn thiện</div>
-                </div>
-                <div class="ai-grid-item">
-                    <div class="number">100%</div>
-                    <div class="label">Local-First &amp; Riêng tư</div>
-                </div>
-                <div class="ai-grid-item">
-                    <div class="number">C++ / JS</div>
-                    <div class="label">Hiệu năng gốc siêu tốc</div>
-                </div>
+            <div class="tool-tags">
+              <span>#countdown</span>
+              <span>#sinh nhật 24/05</span>
+              <span>#dương gia bảo</span>
+              <span>#lofi player</span>
+              <span id="baoAgeTag">#tuổi 19</span>
+              <span>#kỷ niệm</span>
             </div>
-        </section>
 
-        <!-- Skill Badges -->
-        <h2 class="section-heading reveal">
-            <i class="fas fa-cubes"></i>
-            <span>Nền tảng &amp; Công nghệ cốt lõi</span>
-        </h2>
-        <div class="method-set reveal">
-            <span class="vibe-skill"><i class="fas fa-chess-knight"></i> C++20 · AVX-VNNI / NNUE</span>
-            <span class="vibe-skill"><i class="fab fa-python"></i> Python &amp; PySide6 Studio</span>
-            <span class="vibe-skill"><i class="fas fa-bolt"></i> Modern Vanilla JS (ES6+)</span>
-            <span class="vibe-skill"><i class="fas fa-puzzle-piece"></i> Chrome Extension MV3</span>
-            <span><i class="fas fa-palette"></i> Design Tokens &amp; Glassmorphism</span>
-            <span><i class="fab fa-html5"></i> Semantic HTML5 &amp; a11y</span>
-            <span><i class="fas fa-wave-square"></i> Web Audio API</span>
-            <span><i class="fas fa-draw-polygon"></i> Canvas 2D &amp; SVG</span>
-            <span><i class="fas fa-brain"></i> SRS &amp; Game AI Algorithms</span>
-            <span><i class="fab fa-github"></i> GitHub Pages &amp; Releases</span>
+            <div class="indiv-action-row">
+              <a href="https://baobao247.github.io/2405/" target="_blank" rel="noopener noreferrer" class="btn-indiv-visit">
+                <span>Khám phá Web 2405</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. 4409 — Happy Birthday Nguyễn Thị Tường Vy (Bun) -->
+          <article class="indiv-card bento-spotlight reveal" style="--card-accent: #f43f5e; --card-accent-dark: #fb7185; --card-ink: #be123c;">
+            <div class="indiv-card-badge-row">
+              <span class="badge-pill badge-rose">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                Công Chúa Tường Vy
+              </span>
+              <span class="badge-pill badge-outline">04 / 04 / 2009</span>
+            </div>
+
+            <div class="indiv-card-header">
+              <div class="indiv-icon indiv-icon-rose" aria-hidden="true">
+                <svg class="icon icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+              </div>
+              <div>
+                <h3>4409 — Nguyễn Thị Tường Vy</h3>
+                <p class="indiv-sub">Bun • Kim Phụng 💖 Happy Birthday Countdown</p>
+              </div>
+            </div>
+
+            <p class="indiv-desc">
+              Không gian đếm ngược sinh nhật ngọt ngào, tinh tế dành riêng cho <strong>Nguyễn Thị Tường Vy (Bun)</strong> - 04/04/2009. Trang bị chế độ tiệc sinh nhật Kawaii Party Mode, dây cờ bunting rực rỡ, máy phát nhạc lofi acoustic, pháo hoa Confetti và chụp ảnh lưu giữ kỷ niệm.
+            </p>
+
+            <div class="indiv-features">
+              <div class="feat-item">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+                <span>Dây cờ Bunting chúc mừng</span>
+              </div>
+              <div class="feat-item">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+                <span>Pháo hoa Confetti ngọt ngào</span>
+              </div>
+              <div class="feat-item">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+                <span>Nhạc nền lofi du dương</span>
+              </div>
+              <div class="feat-item">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                <span>Chụp ảnh kỷ niệm thiệp chúc</span>
+              </div>
+            </div>
+
+            <div class="tool-tags">
+              <span>#countdown</span>
+              <span>#sinh nhật 04/04</span>
+              <span>#tường vy</span>
+              <span>#bun</span>
+              <span>#kawaii mode</span>
+              <span>#confetti</span>
+            </div>
+
+            <div class="indiv-action-row">
+              <a href="https://baobao247.github.io/4409/" target="_blank" rel="noopener noreferrer" class="btn-indiv-visit btn-indiv-rose">
+                <span>Khám phá Web 4409</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ENGINEERING PHILOSOPHY & CRAFTSMANSHIP
+           ============================================================ -->
+      <section class="ai-zone bento-spotlight reveal" aria-labelledby="philosophyHeading">
+        <div class="ai-header">
+          <svg class="icon icon-lg ai-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+          <h2 id="philosophyHeading"><span class="vibe-text">Triết Lý Thiết Kế</span> &amp; <span class="gemini-text">Kỹ Thuật Phần Mềm</span></h2>
         </div>
 
-        <!-- Footer -->
-        <footer class="reveal">
-            <span><i class="fas fa-code"></i> Thiết kế &amp; Phát triển bởi <strong>bari0xit</strong> (Dương Gia Bảo)</span>
-            <span><i class="fas fa-shield-halved"></i> Local-First AI &amp; Web Utilities</span>
-            <span><i class="fas fa-heart heart"></i> 2026</span>
-        </footer>
+        <p>
+          Tập trung vào tính độc lập, hiệu năng thuần và trải nghiệm người dùng cao cấp. Toàn bộ tiện ích được xây dựng theo kiến trúc <strong>Client-First</strong>: dữ liệu của bạn luôn nằm trọn trong trình duyệt, không độ trễ mạng và bảo mật tuyệt đối.
+        </p>
 
+        <div class="vibe-flow">
+          <div class="vibe-step">
+            <div class="vibe-step-num">01</div>
+            <div class="vibe-step-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div class="vibe-step-title">Client-Side First</div>
+            <div class="vibe-step-desc">100% dữ liệu xử lý cục bộ trên trình duyệt</div>
+          </div>
+
+          <div class="vibe-arrow" aria-hidden="true">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+
+          <div class="vibe-step">
+            <div class="vibe-step-num">02</div>
+            <div class="vibe-step-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+            </div>
+            <div class="vibe-step-title">Zero Overhead</div>
+            <div class="vibe-step-desc">Không framework nặng nề, tải trang tức thì</div>
+          </div>
+
+          <div class="vibe-arrow" aria-hidden="true">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+
+          <div class="vibe-step">
+            <div class="vibe-step-num">03</div>
+            <div class="vibe-step-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            </div>
+            <div class="vibe-step-title">Crafted UI/UX</div>
+            <div class="vibe-step-desc">Micro-interactions 60fps &amp; thiết kế tinh tế</div>
+          </div>
+
+          <div class="vibe-arrow" aria-hidden="true">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+
+          <div class="vibe-step">
+            <div class="vibe-step-num">04</div>
+            <div class="vibe-step-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <div class="vibe-step-title">Thực Chiến Cao</div>
+            <div class="vibe-step-desc">Giải quyết chính xác nhu cầu học tập &amp; làm việc</div>
+          </div>
+        </div>
+
+        <div class="ai-grid">
+          <div class="ai-grid-item">
+            <div class="number">11</div>
+            <div class="label">Sản phẩm hoàn thiện</div>
+          </div>
+          <div class="ai-grid-item">
+            <div class="number">100%</div>
+            <div class="label">Local-First &amp; Riêng tư</div>
+          </div>
+          <div class="ai-grid-item">
+            <div class="number">C++ / JS</div>
+            <div class="label">Hiệu năng gốc siêu tốc</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Stack & 10 Skill Badges -->
+      <section class="skills-section reveal" aria-labelledby="skillsHeading">
+        <h2 class="section-heading" id="skillsHeading">
+          <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg>
+          <span>Nền tảng &amp; Công nghệ cốt lõi</span>
+        </h2>
+
+        <div class="method-set">
+          <span class="vibe-skill">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            C++20 · AVX-VNNI / NNUE
+          </span>
+          <span class="vibe-skill">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+            Python &amp; PySide6 Studio
+          </span>
+          <span class="vibe-skill">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+            Modern Vanilla JS (ES6+)
+          </span>
+          <span class="vibe-skill">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+            Chrome Extension MV3
+          </span>
+          <span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            Design Tokens &amp; Glassmorphism
+          </span>
+          <span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Semantic HTML5 &amp; a11y
+          </span>
+          <span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+            Web Audio API
+          </span>
+          <span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg>
+            Canvas 2D &amp; SVG
+          </span>
+          <span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
+            SRS &amp; Game AI Algorithms
+          </span>
+          <span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            GitHub Pages &amp; Releases
+          </span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer reveal">
+      <span>
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Thiết kế &amp; Phát triển bởi <strong>bari0xit</strong> (Dương Gia Bảo)
+      </span>
+      <span>
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+        Local-First AI &amp; Web Utilities
+      </span>
+      <span>
+        <svg class="icon icon-sm footer-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        2026
+      </span>
+    </footer>
+
+  </div>
+
+  <!-- Native Command Palette Modal Dialog (2026 Standard: NO role="dialog" / aria-modal) -->
+  <dialog id="cmdPalette" class="cmd-dialog" closedby="any" aria-labelledby="cmdPaletteTitle">
+    <h2 id="cmdPaletteTitle" class="sr-only">Tìm nhanh dự án và thao tác</h2>
+    <div class="cmd-header">
+      <svg class="icon icon-md cmd-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input
+        type="text"
+        id="cmdInput"
+        class="cmd-input"
+        autocomplete="off"
+        autofocus
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="cmdResults"
+        aria-autocomplete="list"
+        placeholder="Tìm nhanh 11 dự án, email, chuyển tab hoặc đổi giao diện..."
+      >
+      <button type="button" id="cmdCloseBtn" class="cmd-close-btn" aria-label="Đóng bảng tìm kiếm nhanh" title="Đóng (Esc)">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
     </div>
 
-    <!-- Back to Top Button -->
-    <button id="backToTop" aria-label="Lên đầu trang" title="Lên đầu trang">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+    <div id="cmdResults" class="cmd-results" role="listbox" aria-label="Kết quả tìm kiếm nhanh"></div>
 
-    <!-- Toast Notification -->
-    <div id="copyToast">Đã sao chép email vào bộ nhớ tạm!</div>
+    <div class="cmd-footer">
+      <div class="cmd-hints">
+        <span><kbd class="kbd-pill">↑</kbd><kbd class="kbd-pill">↓</kbd> Di chuyển</span>
+        <span><kbd class="kbd-pill">↵</kbd> Mở / Chạy</span>
+        <span><kbd class="kbd-pill">Esc</kbd> Đóng</span>
+      </div>
+      <span id="cmdCount" class="kbd-pill" aria-live="polite">18 kết quả</span>
+    </div>
+  </dialog>
 
-    <!-- Modular Script -->
-    <script src="js/app.js"></script>
+  <!-- Back to Top Button -->
+  <button type="button" id="backToTop" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="copyToast" role="status" aria-live="polite"></div>
+
+  <!-- Zero-Build Modular Deferred Scripts (file:/// + HTTPS Compatible) -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/command-palette.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>
