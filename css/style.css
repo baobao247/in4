@@ -1226,6 +1226,27 @@ body::before {
   border: 1px solid rgba(109, 40, 217, 0.26);
 }
 
+.card-new-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.52rem;
+  border-radius: var(--radius-pill);
+  background: rgba(180, 83, 9, 0.12);
+  color: #92400e;
+  border: 1px solid rgba(180, 83, 9, 0.28);
+}
+
+:root[data-theme="dark"] .card-new-pill {
+  background: rgba(212, 175, 106, 0.16);
+  color: #edd6a4;
+  border-color: rgba(237, 214, 164, 0.36);
+}
+
 .live-dot {
   width: 8px;
   height: 8px;
@@ -1392,6 +1413,11 @@ body::before {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.65rem;
   margin-bottom: var(--space-10);
+}
+
+.individual-grid:has(> .indiv-card:only-of-type) {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
 }
 
 .indiv-card {

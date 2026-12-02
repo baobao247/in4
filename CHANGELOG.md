@@ -1,5 +1,10 @@
 # bari0xit Portfolio — Changelog & Architecture Report
 
+## v3.1 (02/12/2026) — Astraea Release & Hub Curation
+- **Thêm dự án mới `Astraea — Tarot 78 Lá` (`New`):** Bổ sung thẻ **Astraea** vào danh mục Công cụ & Dự án (giữ nguyên `Oxist` làm Flagship tâm điểm và `Fwrt` làm Featured), hỗ trợ tìm kiếm nhanh `Ctrl+K` với icon mặt trăng SVG và liên kết cục bộ tự động (`../astraea/index.html`).
+- **Tạm ẩn `4409` khỏi giao diện `in4`:** Đưa thẻ `4409` vào trạng thái tạm ẩn có chú thích rõ ràng trong HTML & `CATALOG` (không xóa thư mục cục bộ hay repo GitHub), đồng thời căn giữa cân đối thẻ `2405` và cập nhật bộ đếm tab `Cá Nhân & Kỷ Niệm` (`1`) & `Dự Án & Tiện Ích` (`10`).
+- **Nâng cấp Service Worker (`sw.js`):** Nâng phiên bản cache lên `bari0xit-hub-v3.1.0`.
+
 ## v3.0 (30/11/2026) — Studio-Grade 2026 Editorial Bento Rebuild
 - **Zero-FOUC Theme Engine & Cross-Tab Sync (`js/theme.js`):** Bổ sung inline blocking script trong `<head>` ngay sau `<meta name="color-scheme" content="light dark">`, đọc `bari_theme` (tương thích ngược `vibe_theme` và `?theme=dark|light`), đồng bộ `color-scheme` + `data-theme`, tự động hoàn nguyên về theo hệ thống khi khớp OS và đồng bộ thời gian thực giữa các tab qua sự kiện `storage`.
 - **Command Palette chuẩn Native `<dialog>` (`js/command-palette.js`):** Bổ sung bảng tìm kiếm nhanh mở bằng `Ctrl+K` / `Cmd+K` hoặc nút `Tìm nhanh` trên header, sử dụng `<dialog closedby="any">` kèm fallback outside-click (`pointerdown`/`pointerup`) cho Safari và khóa cuộn nền qua `overscroll-behavior: contain`. Hỗ trợ tìm kiếm đa từ khóa tiếng Việt không dấu cho toàn bộ 11 dự án (tôn trọng Smart Local Link Rewriter), sao chép email, mở mạng xã hội, chuyển tab và đổi giao diện.

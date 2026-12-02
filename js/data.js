@@ -159,6 +159,16 @@
       keywords: 'fwrt flowchart diagram smart guides canvas png undo redo client-side cong cu tools'
     },
     {
+      id: 'astraea',
+      group: 'Dự Án & Tiện Ích',
+      title: 'Astraea — Tarot 78 Lá',
+      subtitle: 'Chiêm nghiệm Tarot cổ điển Rider-Waite-Smith 1909, pha trăng & nhật ký',
+      url: 'https://baobao247.github.io/astraea/',
+      badge: 'New',
+      icon: 'moon',
+      keywords: 'astraea tarot 78 la rider waite smith rws vu tru mat trang chiem nghiem nhat ky cong cu tools new'
+    },
+    {
       id: 'picdf',
       group: 'Dự Án & Tiện Ích',
       title: 'PicDF',
@@ -229,7 +239,7 @@
       keywords: 'bai cao rix pro 3 cay nan bai 3d game viet giai tri'
     },
 
-    // Personal & Memories (2)
+    // Personal & Memories (1 active; 4409 temporarily hidden)
     {
       id: '2405',
       group: 'Cá Nhân & Kỷ Niệm',
@@ -240,6 +250,7 @@
       icon: 'cake',
       keywords: '2405 duong gia bao sinh nhat countdown life metrics lofi player mic phao hoa ky niem ca nhan'
     },
+    /* TEMPORARILY HIDDEN: 4409
     {
       id: '4409',
       group: 'Cá Nhân & Kỷ Niệm',
@@ -250,6 +261,7 @@
       icon: 'gift',
       keywords: '4409 nguyen thi tuong vy bun kim phung cong chua sinh nhat countdown kawaii party confetti ky niem ca nhan'
     },
+    */
 
     // Quick Actions & Socials
     {
@@ -276,7 +288,7 @@
       id: 'action-tab-projects',
       group: 'Thao Tác Nhanh & Liên Hệ',
       title: 'Xem tab Dự Án & Tiện Ích',
-      subtitle: 'Chuyển đến danh mục Flagship Oxist & 8 Web App',
+      subtitle: 'Chuyển đến danh mục Flagship Oxist & 9 Web App',
       action: 'tab-project',
       badge: 'Tab',
       icon: 'layers',
@@ -286,11 +298,11 @@
       id: 'action-tab-individual',
       group: 'Thao Tác Nhanh & Liên Hệ',
       title: 'Xem tab Cá Nhân & Kỷ Niệm',
-      subtitle: 'Chuyển đến không gian sinh nhật 2405 & 4409',
+      subtitle: 'Chuyển đến không gian sinh nhật 2405',
       action: 'tab-individual',
       badge: 'Tab',
       icon: 'heart',
-      keywords: 'tab ca nhan ky niem individual memories birthday 2405 4409'
+      keywords: 'tab ca nhan ky niem individual memories birthday 2405'
     },
     {
       id: 'social-github',
