@@ -349,30 +349,7 @@
       });
     }
 
-    // 7. Subtle Cursor-Tracking Spotlight Border (desktop pointer + motion allowed)
-    const supportsHover = global.matchMedia
-      ? global.matchMedia('(hover: hover) and (pointer: fine)').matches
-      : false;
-    if (supportsHover && !isReducedMotion()) {
-      document.querySelectorAll('.bento-spotlight').forEach(function (card) {
-        let rafId = 0;
-        let lastX = 0;
-        let lastY = 0;
-        card.addEventListener('pointermove', function (e) {
-          const rect = card.getBoundingClientRect();
-          lastX = e.clientX - rect.left;
-          lastY = e.clientY - rect.top;
-          if (!rafId) {
-            rafId = global.requestAnimationFrame(function () {
-              card.style.setProperty('--mx', lastX.toFixed(1) + 'px');
-              card.style.setProperty('--my', lastY.toFixed(1) + 'px');
-              rafId = 0;
-            });
-          }
-        });
-      });
-    }
-
+    // 7. Motion helper for Scroll Reveal
     // 8. Scroll Reveal (IntersectionObserver)
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in global && !isReducedMotion()) {

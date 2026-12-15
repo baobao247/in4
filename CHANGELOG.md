@@ -1,5 +1,13 @@
 # bari0xit Portfolio — Changelog & Architecture Report
 
+## v3.2 (15/12/2026) — Impeccable & Unslop Visual Craft Refinement
+- **Loại bỏ toàn bộ 26/26 Impeccable findings (`17 AI tells · 7 Quality issues · 2 Advisories`):**
+  - **Typography đặc trưng tiếng Việt:** Thay `Plus Jakarta Sans` bằng cặp **`Be Vietnam Pro`** (400–700) + **`Bricolage Grotesque`** (600–700) + **`JetBrains Mono`** (500–600); nâng toàn bộ nhãn chức năng (`.card-star-pill`, `.card-new-pill`, `.tool-tags`, `.cmd-item-badge`, `.oxist-mock-*`) lên tối thiểu `0.75rem` (`12px`), bỏ uppercase tracking dư thừa và bật `font-variant-numeric: tabular-nums`.
+  - **Độ tương phản WCAG AA/AAA (`≥ 5.5:1`–`16.5:1`) & Flat Editorial Palette:** Thay các nút/tab/badge nền gradient sáng (2.7:1–3.0:1) bằng bề mặt màu đặc có kiểm chứng độ tương phản trên cả Light & Dark Mode; xóa 100% `background-clip: text`, colored glow `box-shadow`, `body::before` radial blobs và spotlight listener trong `js/app.js`.
+  - **Phẳng hóa phân tầng thẻ (Zero Nested Cards & Zero Top-Stripe Borders):** Mở phẳng `.glass-panel` và `section.ai-zone`, chuyển khối bàn cờ `.oxist-visual-mock` thành split-pane liền mạch trong `.featured-card-oxist`, gỡ bỏ `.project-card::before` & `.indiv-card::before`.
+  - **Chuẩn hóa độ dài dòng & chống straggler:** Giới hạn `.ai-zone > p` ở `56ch` (`< 80` ký tự/dòng) và áp dụng `text-wrap: pretty` cùng câu văn tinh gọn cho mô tả `Oxist` & `Flashcard Pro`.
+- **Service Worker (`sw.js`):** Nâng `CACHE_NAME` lên `bari0xit-hub-v3.2.0`.
+
 ## v3.1 (02/12/2026) — Astraea Release & Hub Curation
 - **Thêm dự án mới `Astraea — Tarot 78 Lá` (`New`):** Bổ sung thẻ **Astraea** vào danh mục Công cụ & Dự án (giữ nguyên `Oxist` làm Flagship tâm điểm và `Fwrt` làm Featured), hỗ trợ tìm kiếm nhanh `Ctrl+K` với icon mặt trăng SVG và liên kết cục bộ tự động (`../astraea/index.html`).
 - **Tạm ẩn `4409` khỏi giao diện `in4`:** Đưa thẻ `4409` vào trạng thái tạm ẩn có chú thích rõ ràng trong HTML & `CATALOG` (không xóa thư mục cục bộ hay repo GitHub), đồng thời căn giữa cân đối thẻ `2405` và cập nhật bộ đếm tab `Cá Nhân & Kỷ Niệm` (`1`) & `Dự Án & Tiện Ích` (`10`).
