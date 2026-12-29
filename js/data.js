@@ -159,6 +159,16 @@
       keywords: 'fwrt flowchart diagram smart guides canvas png undo redo client-side cong cu tools'
     },
     {
+      id: 'zenpen',
+      group: 'Dự Án & Tiện Ích',
+      title: 'ZenPen — Vẽ Màn Hình (Rust)',
+      subtitle: 'betatest001 · Windows 11 thuần Rust (~1.4 MB), kính lúp 60fps & 3 trang vẽ',
+      url: 'https://github.com/baobao247/zenpen',
+      badge: 'Beta · New',
+      icon: 'pen-tool',
+      keywords: 'zenpen ve man hinh epic pen rust windows 11 desktop betatest001 beta new spotlight kinh lup magnifier timer multi-page highlighter arrow evkey unikey'
+    },
+    {
       id: 'astraea',
       group: 'Dự Án & Tiện Ích',
       title: 'Astraea — Tarot 78 Lá',
@@ -288,7 +298,7 @@
       id: 'action-tab-projects',
       group: 'Thao Tác Nhanh & Liên Hệ',
       title: 'Xem tab Dự Án & Tiện Ích',
-      subtitle: 'Chuyển đến danh mục Flagship Oxist & 9 Web App',
+      subtitle: 'Chuyển đến danh mục Flagship Oxist & 10 Ứng Dụng',
       action: 'tab-project',
       badge: 'Tab',
       icon: 'layers',

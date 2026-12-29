@@ -1183,6 +1183,25 @@ a {
   border-color: rgba(237, 214, 164, 0.36);
 }
 
+.card-beta-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.56rem;
+  border-radius: var(--radius-pill);
+  background: rgba(2, 132, 199, 0.12);
+  color: #0369a1;
+  border: 1px solid rgba(2, 132, 199, 0.30);
+}
+
+:root[data-theme="dark"] .card-beta-pill {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border-color: rgba(125, 211, 252, 0.38);
+}
+
 .live-dot {
   width: 8px;
   height: 8px;

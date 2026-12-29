@@ -1,5 +1,9 @@
 # bari0xit Portfolio — Changelog & Architecture Report
 
+## v3.3 (29/12/2026) — ZenPen (`betatest001`) Release Integration
+- **Thêm dự án desktop `ZenPen — Vẽ Màn Hình (Rust)` với bộ đôi badge `Beta` + `New`:** Liên kết trực tiếp đến `https://github.com/baobao247/zenpen` (`betatest001`), bổ sung kiểu `.card-beta-pill` tương phản cao cho cả Light/Dark Mode, icon `pen-tool` trong Command Palette (`Ctrl+K`) và cập nhật bộ đếm tab `Dự Án & Tiện Ích` (`11`) & `Công cụ` (`6`).
+- **Service Worker (`sw.js`):** Nâng `CACHE_NAME` lên `bari0xit-hub-v3.3.0`.
+
 ## v3.2 (15/12/2026) — Impeccable & Unslop Visual Craft Refinement
 - **Loại bỏ toàn bộ 26/26 Impeccable findings (`17 AI tells · 7 Quality issues · 2 Advisories`):**
   - **Typography đặc trưng tiếng Việt:** Thay `Plus Jakarta Sans` bằng cặp **`Be Vietnam Pro`** (400–700) + **`Bricolage Grotesque`** (600–700) + **`JetBrains Mono`** (500–600); nâng toàn bộ nhãn chức năng (`.card-star-pill`, `.card-new-pill`, `.tool-tags`, `.cmd-item-badge`, `.oxist-mock-*`) lên tối thiểu `0.75rem` (`12px`), bỏ uppercase tracking dư thừa và bật `font-variant-numeric: tabular-nums`.
