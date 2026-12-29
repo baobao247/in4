@@ -1,5 +1,9 @@
 # bari0xit Portfolio — Changelog & Architecture Report
 
+## v3.5 (29/12/2026) — ZenPen `betatest003` Sync
+- Cập nhật thẻ **ZenPen — Vẽ Màn Hình (Rust)** (`Beta` + `New`) sang phiên bản **`betatest003`** với nổi bật: chế độ tự phai dần từ đầu tới cuối (`Head → Tail`), tự neo thanh công cụ mép phải, tinh chỉnh nét bút/dạ quang/halo/chữ mặc định tối ưu và nút khôi phục toàn bộ cài đặt gốc (`--reset-config`).
+- **Service Worker (`sw.js`):** Nâng `CACHE_NAME` lên `bari0xit-hub-v3.5.0`.
+
 ## v3.4 (29/12/2026) — ZenPen `betatest002` Sync
 - Cập nhật thẻ **ZenPen — Vẽ Màn Hình (Rust)** (`Beta` + `New`) sang phiên bản **`betatest002`** với nổi bật: Gõ chữ Studio nhiều dòng EVKey/UniKey, Chế độ vẽ tự phai toàn năng (`Ctrl+Shift+F`), Laser sao chổi thời gian thực và nét bút tự nhiên theo tốc độ chuột.
 - **Service Worker (`sw.js`):** Nâng `CACHE_NAME` lên `bari0xit-hub-v3.4.0`.
