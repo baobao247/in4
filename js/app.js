@@ -145,17 +145,31 @@
     const searchKbd = document.getElementById('searchKbdHint');
     const projectGrid = document.getElementById('projectGrid');
     const cards = Array.from(document.querySelectorAll('#projectGrid .project-card'));
-    const flagship = document.getElementById('flagshipOxist');
+    const flagshipOxist = document.getElementById('flagshipOxist');
+    const flagshipZenPen = document.getElementById('flagshipZenPen');
     const emptyMsg = document.getElementById('emptyMsg');
     const resetFilterBtn = document.getElementById('resetFilterBtn');
     const counterBadge = document.getElementById('badgeProjectCount');
     const liveRegion = document.getElementById('searchLiveRegion');
 
-    const oxistCategories = ['all', 'tools', 'games'];
-    const oxistHaystack = [
-      flagship ? flagship.textContent : '',
-      'oxist baofish 1.4 stockfish 19 chess co vua ai engine c++ python pyside6 premove pwsp v3 puzzle d22 chrome mv3 studio flagship tools games cong cu'
-    ].join(' ');
+    const flagships = [
+      {
+        el: flagshipOxist,
+        categories: ['all', 'tools', 'games'],
+        haystack: [
+          flagshipOxist ? flagshipOxist.textContent : '',
+          'oxist baofish 1.4 stockfish 19 chess co vua ai engine c++ python pyside6 premove pwsp v3 puzzle d22 chrome mv3 studio flagship tools games cong cu'
+        ].join(' ')
+      },
+      {
+        el: flagshipZenPen,
+        categories: ['all', 'tools'],
+        haystack: [
+          flagshipZenPen ? flagshipZenPen.textContent : '',
+          'zenpen ve man hinh epic pen rust windows 11 desktop betatest004 flagship beta new spotlight kinh lup magnifier timer multi-page highlighter arrow evkey unikey auto fade head to tail laser screenshot'
+        ].join(' ')
+      }
+    ];
 
     const cardMeta = cards.map(function (card) {
       return {
@@ -184,13 +198,18 @@
 
     function updateFilterCounts(query) {
       const counts = { all: 0, tools: 0, study: 0, games: 0 };
-      const oxistMatchesQuery = Utils ? Utils.matchesTokens(oxistHaystack, query) : true;
 
-      if (oxistMatchesQuery) {
-        counts.all += 1;
-        counts.tools += 1;
-        counts.games += 1;
-      }
+      flagships.forEach(function (fs) {
+        if (!fs.el) return;
+        const match = Utils ? Utils.matchesTokens(fs.haystack, query) : true;
+        if (match) {
+          fs.categories.forEach(function (cat) {
+            if (Object.prototype.hasOwnProperty.call(counts, cat)) {
+              counts[cat] += 1;
+            }
+          });
+        }
+      });
 
       cardMeta.forEach(function (item) {
         const match = Utils ? Utils.matchesTokens(item.haystack, query) : true;
@@ -213,6 +232,7 @@
     function filterProjects(shouldAnnounce) {
       const rawQuery = searchInput ? searchInput.value.trim() : '';
       let visibleCards = 0;
+      let visibleFlagships = 0;
 
       if (clearSearchBtn) {
         clearSearchBtn.hidden = !rawQuery;
@@ -229,16 +249,17 @@
         if (visible) visibleCards += 1;
       });
 
-      // Oxist visibility strictly respects BOTH category AND search query
-      const oxistMatchesCat = oxistCategories.indexOf(activeCategory) !== -1;
-      const oxistMatchesQuery = Utils ? Utils.matchesTokens(oxistHaystack, rawQuery) : true;
-      const showOxist = oxistMatchesCat && oxistMatchesQuery;
+      // Both Flagships (Oxist & ZenPen) strictly respect category AND search query
+      flagships.forEach(function (fs) {
+        if (!fs.el) return;
+        const matchesCat = fs.categories.indexOf(activeCategory) !== -1;
+        const matchesQuery = Utils ? Utils.matchesTokens(fs.haystack, rawQuery) : true;
+        const show = matchesCat && matchesQuery;
+        fs.el.hidden = !show;
+        if (show) visibleFlagships += 1;
+      });
 
-      if (flagship) {
-        flagship.hidden = !showOxist;
-      }
-
-      const totalVisible = visibleCards + (showOxist ? 1 : 0);
+      const totalVisible = visibleCards + visibleFlagships;
 
       if (projectGrid) {
         projectGrid.dataset.visibleCount = visibleCards <= 3 ? String(visibleCards) : 'many';

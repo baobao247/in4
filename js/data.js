@@ -162,11 +162,11 @@
       id: 'zenpen',
       group: 'Dự Án & Tiện Ích',
       title: 'ZenPen — Vẽ Màn Hình (Rust)',
-      subtitle: 'betatest003 · Phai dần đầu→cuối, gõ chữ Studio, kính lúp 60fps & cài đặt mặc định tối ưu',
+      subtitle: 'betatest004 · Laser liền mạch không chấm, phai C2 mượt, chụp nâng cao & orb kéo thả',
       url: 'https://github.com/baobao247/zenpen',
-      badge: 'Beta · New',
+      badge: 'Flagship · Beta · New',
       icon: 'pen-tool',
-      keywords: 'zenpen ve man hinh epic pen rust windows 11 desktop betatest003 beta new spotlight kinh lup magnifier timer multi-page highlighter arrow evkey unikey auto fade head to tail laser'
+      keywords: 'zenpen ve man hinh epic pen rust windows 11 desktop betatest004 flagship beta new spotlight kinh lup magnifier timer multi-page highlighter arrow evkey unikey auto fade head to tail laser screenshot'
     },
     {
       id: 'astraea',

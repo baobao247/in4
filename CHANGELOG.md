@@ -1,5 +1,10 @@
 # bari0xit Portfolio — Changelog & Architecture Report
 
+## v3.6 (31/12/2026) — Dual-Flagship Spotlight (`Oxist` + `ZenPen betatest004`)
+- **Nâng hạng `ZenPen` lên ngang bậc Flagship với `Oxist` (`#flagshipZenPen`):** Chuyển từ thẻ nhỏ trong lưới sang khu vực Hero split-pane tương đương `Oxist`, kèm SVG minh họa Desktop Studio riêng (thanh công cụ kính mờ, nét phai đầu→cuối, laser không chấm, Halo & tag pill EVKey), 3 thông số (`~1.4 MB Exe · Head→Tail Fade · Zero Admin`), giữ nguyên badge `Beta` + `New` và đồng bộ `betatest004`.
+- **Bộ lọc & tìm kiếm đa Flagship (`js/app.js`):** Cập nhật logic lọc danh mục/tìm kiếm để hỗ trợ đồng thời cả `Oxist` (`all/tools/games`) và `ZenPen` (`all/tools`).
+- **Service Worker (`sw.js`):** Nâng `CACHE_NAME` lên `bari0xit-hub-v3.6.0`.
+
 ## v3.5 (29/12/2026) — ZenPen `betatest003` Sync
 - Cập nhật thẻ **ZenPen — Vẽ Màn Hình (Rust)** (`Beta` + `New`) sang phiên bản **`betatest003`** với nổi bật: chế độ tự phai dần từ đầu tới cuối (`Head → Tail`), tự neo thanh công cụ mép phải, tinh chỉnh nét bút/dạ quang/halo/chữ mặc định tối ưu và nút khôi phục toàn bộ cài đặt gốc (`--reset-config`).
 - **Service Worker (`sw.js`):** Nâng `CACHE_NAME` lên `bari0xit-hub-v3.5.0`.
